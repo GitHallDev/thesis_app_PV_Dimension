@@ -1,10 +1,13 @@
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-require("dotenv").config();
-const model = {
-  User: require("../models/user"),
-};
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+import User from "../models/user.js";
 
+dotenv.config();
+
+const model = {
+  User,
+};
 // génération du token
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -19,7 +22,7 @@ const sendResetPWSLink = async (email) => {};
 const recoverAccount = async (req, res) => {};
 
 // incription d'un utilisateur
-const register = async (req, res) => {
+export const register = async (req, res) => {
   try {
     const { nom, prenom, email, password, entreprise } = req.body;
 
@@ -89,7 +92,7 @@ const register = async (req, res) => {
 };
 
 // connexion d'un utilisateur
-const login = async (req, res) => {
+export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -122,6 +125,14 @@ const login = async (req, res) => {
       });
     }
 
+    // vérification du statut de l'utilisateur
+    if (!user.statut) {
+      return res.status(403).json({
+        success: false,
+        message: "Votre compte est désactivé. Veuillez contacter l'administrateur.",
+      });
+    }
+
     // Génération d'un token d'authentification
     const token = generateToken(user.id);
 
@@ -129,7 +140,7 @@ const login = async (req, res) => {
     res.cookie("access_token", token, {
       httpOnly: true, //Empêche l'accès au cookie par JavaScript (protège contre XSS). XSS-> proteger contre des saisie de js dans les formulaires
       secure: process.env.NODE_ENV === "production", // Active le cookie seulement en HTTPS. En dev (localhost) on peut le desactiver
-      sameSite: "Strict", //Bloque l’envoi du cookie sur des requêtes cross-site (protège contre CSRF).
+      // sameSite: "Strict", //Bloque l’envoi du cookie sur des requêtes cross-site (protège contre CSRF).
       maxAge: 24 * 60 * 60 * 1000, // 1 jour
     });
 
@@ -153,7 +164,7 @@ const login = async (req, res) => {
 };
 
 // déconnexiont d'un utilisateur
-const logout = async (req, res) => {
+export const logout = async (req, res) => {
   try {
     res.clearCookie("access_token", {
       httpOnly: true,
@@ -175,7 +186,7 @@ const logout = async (req, res) => {
 };
 
 // récupérer les infos de l'utilisateur depuis son token (cookie)
-const getMe = (req, res) => {
+export const getMe = (req, res) => {
   const user = req.user;
 
   res.status(200).json({
@@ -184,12 +195,7 @@ const getMe = (req, res) => {
     prenom: user.prenom,
     email: user.email,
     entreprise: user.entreprise,
+    type:user.type,
+    statut:user.statut
   });
-};
-
-module.exports = {
-  register,
-  login,
-  logout,
-  getMe,
 };

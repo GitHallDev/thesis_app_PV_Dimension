@@ -1,8 +1,10 @@
-const RegulateurComposant = require("../models/regulateur_composant");
-require("dotenv").config();
+import { Op } from "sequelize";
+import RegulateurComposant from "../models/regulateur_composant.js";
+import "dotenv/config";
+// require("dotenv").config();
 
 // Créer d'un regulateur
-const createRegulateur = async (req, res) => {
+export const createRegulateur = async (req, res) => {
   try {
     // récupération de l'id de l'utilisateur
     const id_owner = req.user.id;
@@ -52,13 +54,15 @@ const createRegulateur = async (req, res) => {
 };
 
 // Récupérer tous les regulateurs en fonction de l'id de l'utilisateur
-const getAllRegulateurByOwner = async (req, res) => {
+export const getAllRegulateurByOwner = async (req, res) => {
   // récupération de l'id de l'utilisateur
   const id_owner = req.user.id;
 
   try {
     const regulateurs = await RegulateurComposant.findAll({
-      where: { id_owner },
+      where: {
+        [Op.or]: [{ id_owner }, { is_public: true }]
+      }
     });
     res.status(200).json({
       success: true,
@@ -76,7 +80,7 @@ const getAllRegulateurByOwner = async (req, res) => {
 };
 
 // Récupérer un regulateur par id
-const getRegulateurById = async (req, res) => {
+export const getRegulateurById = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -88,7 +92,7 @@ const getRegulateurById = async (req, res) => {
       });
     }
     // vérification de l'appartenance de l'utilisateur
-    if (regulateur.id_owner !== req.user.id) {
+    if (regulateur.id_owner !== req.user.id && !regulateur.is_public) {
       return res.status(403).json({
         success: false,
         message: "Vous n'avez pas l'autorisation d'accéder à ce regulateur",
@@ -111,7 +115,7 @@ const getRegulateurById = async (req, res) => {
 };
 
 // Mettre à jour un regulateur
-const updateRegulateur = async (req, res) => {
+export const updateRegulateur = async (req, res) => {
   try {
     const { id } = req.params;
     const regulateur = await RegulateurComposant.findByPk(id);
@@ -163,7 +167,7 @@ const updateRegulateur = async (req, res) => {
 };
 
 // Supprimer un regulateur
-const deleteRegulateur = async (req, res) => {
+export const deleteRegulateur = async (req, res) => {
   try {
     const { id } = req.params;
     const regulateur = await RegulateurComposant.findByPk(id);
@@ -196,10 +200,10 @@ const deleteRegulateur = async (req, res) => {
   }
 };
 
-module.exports = {
-  createRegulateur,
-  getAllRegulateurByOwner,
-  getRegulateurById,
-  updateRegulateur,
-  deleteRegulateur,
-};
+// module.exports = {
+//   createRegulateur,
+//   getAllRegulateurByOwner,
+//   getRegulateurById,
+//   updateRegulateur,
+//   deleteRegulateur,
+// };

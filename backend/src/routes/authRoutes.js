@@ -1,9 +1,9 @@
-const express = require("express");
+import express from "express";
 
-const { login, logout, getMe } = require("../controllers/authController");
-const { register } = require("../controllers/authController");
+import { login, logout, getMe } from "../controllers/authController.js";
+import { register } from "../controllers/authController.js";
 
-const { authenticate } = require("../middlewares/authMiddleware");
+import { authenticate } from "../middlewares/authMiddleware.js";
 const router = express.Router();
 // router.use(authenticate)
 
@@ -16,4 +16,4 @@ router.post("/logout", logout);
 // route de récupération des infos de l'utilisateur
 router.get("/getMe", authenticate, getMe);
 
-module.exports = router;
+export default router;

@@ -1,5 +1,5 @@
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../config/db");
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
 const User = sequelize.define(
   "User",
@@ -20,6 +20,10 @@ const User = sequelize.define(
     email: {
       type: DataTypes.STRING,
       allowNull: false,
+      unique: true,
+      validate: {
+        isEmail: true,
+      },
     },
     password: {
       type: DataTypes.STRING,
@@ -29,6 +33,29 @@ const User = sequelize.define(
       type: DataTypes.STRING,
       allowNull: true,
     },
+    type: {
+      type: DataTypes.ENUM("utilisateur", "admin"),
+      allowNull: false,
+      defaultValue: "utilisateur",
+      unique: true,
+      validate: {
+        isUniqueAdmin: async function (value) {
+          if (value === "admin") {
+            const existingAdmin = await User.findOne({
+              where: { type: "admin" },
+            });
+            if (existingAdmin) {
+              throw new Error("Un administrateur existe déjà.");
+            }
+          }
+        },
+      },
+    },
+    statut: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
+    },
   },
   {
     timestamps: true,
@@ -37,4 +64,4 @@ const User = sequelize.define(
   }
 );
 
-module.exports = User;
+export default User;

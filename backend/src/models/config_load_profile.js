@@ -1,7 +1,7 @@
 // src/models/config_load_profile.js
 
-const { DataTypes, JSONB } = require("sequelize");
-const { sequelize } = require("../config/db");
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
 
   const ConfigLoadProfile = sequelize.define('ConfigLoadProfile', {
@@ -53,5 +53,5 @@ const { sequelize } = require("../config/db");
     });
   };
 
-
-module.exports = ConfigLoadProfile;
+export default  ConfigLoadProfile
+// module.exports = ConfigLoadProfile;

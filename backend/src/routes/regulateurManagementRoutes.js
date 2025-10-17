@@ -1,15 +1,15 @@
 // src/routes/regulateurManagementRoutes.js
 
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { authenticate } = require("../middlewares/authMiddleware");
-const {
+import { authenticate } from "../middlewares/authMiddleware.js";
+import {
   getRegulateurById,
   updateRegulateur,
   deleteRegulateur,
   createRegulateur,
   getAllRegulateurByOwner,
-} = require("../controllers/regulateurManagementController");
+} from "../controllers/regulateurManagementController.js";
 
 // récupérer un regulateur par id
 router.get("/get/:id", authenticate, getRegulateurById);
@@ -23,4 +23,4 @@ router.get("/getAllByOwner", authenticate, getAllRegulateurByOwner);
 // créer un regulateur
 router.post("/create", authenticate, createRegulateur);
 
-module.exports = router;
+export default router;

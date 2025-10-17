@@ -1,20 +1,29 @@
-const express = require("express");
-const dotenv = require("dotenv");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-const { connectDB } = require("./config/db");
-const helmet = require("helmet");
-const path = require("path");
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import { connectDB } from "./config/db.js";
+import helmet from "helmet";
+import path from "path";
+import { fileURLToPath } from "url";
 
-const authRoutes = require("./routes/authRoutes");
-const pvGisRoutes = require("./routes/pvGisRoutes");
-const cellPvManagementRoutes = require("./routes/cellPVManagementRoutes");
-const onduleurManagementRoutes = require("./routes/onduleurManagementRoutes");
-const regulateurManagementRoutes = require("./routes/regulateurManagementRoutes");
-const projectRoutes = require("./routes/projectRoutes");
-const uploadRoutes = require("./routes/uploadRoutes");
-const configurationRoutes=require("./routes/configurationRoutes");
-const dimensionRoutes= require("./routes/dimensionRoutes");
+// Cette portion remplace __dirname en ESM :
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+import authRoutes from "./routes/authRoutes.js";
+import pvGisRoutes from "./routes/pvGisRoutes.js";
+import cellPvManagementRoutes from "./routes/cellPVManagementRoutes.js";
+import onduleurManagementRoutes from "./routes/onduleurManagementRoutes.js";
+import regulateurManagementRoutes from "./routes/regulateurManagementRoutes.js";
+import batterieManagementRoutes from "./routes/batterieManagementRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+import configurationRoutes from "./routes/configurationRoutes.js";
+import dimensionRoutes from "./routes/dimensionRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
+import GeneratePdfRoutes from "./routes/pdfRoutes.js";
+
 // Load environment variables
 dotenv.config();
 
@@ -28,9 +37,13 @@ app.use(helmet());
 // Enable CORS
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: [
+      process.env.CLIENT_URL,
+      "https://kcn5mv1b-5173.uks1.devtunnels.ms"
+    ],
     // origin: true,
     credentials: true,
+    // methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   })
 );
 
@@ -38,14 +51,14 @@ app.use(
 app.use("/api/uploads", uploadRoutes);
 
 // Middleware pour parser le JSON et les données de formulaire
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "50mb"}));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 // Connect to the database
 connectDB();
 
 app.get("/", (req, res) => {
-  res.send("Welcome inside my Application");
+  res.status(404).send("Sorry, cant find that");
 });
 
 // Define routes
@@ -70,6 +83,9 @@ app.use("/api/pvgis", pvGisRoutes);
 // Cell PV routes
 app.use("/api/cell-pv", cellPvManagementRoutes);
 
+// Batterie routes
+app.use("/api/batterie", batterieManagementRoutes);
+
 // Onduleur routes
 app.use("/api/onduleur", onduleurManagementRoutes);
 
@@ -83,10 +99,18 @@ app.use("/api/project", projectRoutes);
 app.use("/api/configuration", configurationRoutes);
 
 // Dimensionnement routes
-app.use("/api/dimensionning",dimensionRoutes)
+app.use("/api/dimensionning", dimensionRoutes);
+
+// Admin routes
+app.use("/api/admin", adminRoutes);
+
+// pdf routes
+app.use("/api/pdf", GeneratePdfRoutes);
 
 const PORT = process.env.SERVER_PORT || 5000;
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
+
+export default app;

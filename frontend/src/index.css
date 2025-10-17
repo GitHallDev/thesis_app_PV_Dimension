@@ -42,8 +42,9 @@
 }
 
 :root {
+    --gradient: linear-gradient(to top left,#ff0000,#fdcf58);
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
+  --background: 0 65% 4%;
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
@@ -108,6 +109,44 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.646 0.222 41.116);
+}
+
+.theme-custom {
+    /* Name: custom color palette
+       Author: Ilias Ism
+       URL: https://gradient.page */
+
+    /* CSS: .bg-gradient { background: var(--gradient) } */
+    --gradient: linear-gradient(to top left,#ff0000,#fdcf58);
+
+    --background: 0 65% 4%;
+    --foreground: 0 10% 97.5%;
+
+    --muted: 0 50% 15%;
+    --muted-foreground: 0 10% 55%;
+
+    --popover: 0 45% 6.5%;
+    --popover-foreground: 0 10% 97.5%;
+
+    --card: 0 45% 6.5%;
+    --card-foreground: 0 10% 97.5%;
+
+    --border: 0 50% 15%;
+    --input: 0 50% 15%;
+
+    --primary: 0 100% 50%;
+    --primary-foreground: 0 10% 5%;
+
+    --secondary: 0 50% 15%;
+    --secondary-foreground: 0 10% 97.5%;
+
+    --accent: 0 50% 15%;
+    --accent-foreground: 0 10% 97.5%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 10% 97.5%;
+
+    --ring: 0 100% 50%;
 }
 
 @layer base {

@@ -1,12 +1,13 @@
 // src/routes/pvGisRoutes.js
 
-const express = require("express");
-
+import express from "express";
 const router = express.Router();
-const { serialcalc } = require("../controllers/pvGisController");
+import { serialcalc, pvCalc } from "../controllers/pvGisController.js";
+import { authenticate } from "../middlewares/authMiddleware.js";
 
 // Route to get PVGIS data
-router.get("/seriescalc", serialcalc);
+router.get("/seriescalc", authenticate, serialcalc);
 
-module.exports = router;
+router.get("/pvCalc", authenticate, pvCalc);
+export default router;
 // This code defines a route for fetching PVGIS data using the Express framework.

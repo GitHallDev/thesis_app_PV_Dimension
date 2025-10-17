@@ -1,16 +1,16 @@
 // src/routes/projectRoutes.js
-
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { authenticate } = require("../middlewares/authMiddleware");
-const {
+import { authenticate } from "../middlewares/authMiddleware.js";
+import {
   getProjectById,
   updateProject,
   deleteProject,
   createProject,
   getAllProjectByOwner,
   uploadProjectProfile,
-} = require("../controllers/projectController");
+  updateProjectStatus,
+} from "../controllers/projectController.js";
 
 // récupérer un projet par id
 router.get("/get/:id", authenticate, getProjectById);
@@ -24,4 +24,6 @@ router.get("/getAllByOwner", authenticate, getAllProjectByOwner);
 // créer un projet
 router.post("/create", authenticate, createProject);
 router.post("/uploads",authenticate,uploadProjectProfile)
-module.exports = router;
+// mettre à jour le status d'un projet
+router.put("/updateStatus/:id", authenticate, updateProjectStatus);
+export default router;

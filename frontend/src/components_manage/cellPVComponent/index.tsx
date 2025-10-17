@@ -19,113 +19,14 @@ import { PVDataTable } from "./pv_table";
 import AddPvModuleModal from "./add_pv_module_modal";
 import { toast } from "sonner";
 import { useSelector } from "react-redux";
-// import { useAppSelector } from "@/redux/store";
+import { all_routes } from "@/routers/all_routes";
+import { useNavigate } from "react-router";
 
-// async function getData(): Promise<TableData[]> {
-//   return [
-//     {
-//       fabricant: "PV1",
-//       model: "PV1",
-//       technologie: "Monocristallin",
-//       puissance_crete: 100,
-//       tension_puissance_maximale: 100,
-//       courant_puissance_maximale: 100,
-//       tension_a_vide: 45.5,
-//       courant_court_circuit: 9.5,
-//       tolerance_puissance: 3,
-//       nombre_cellule: 72,
-//       dimension_module_longueur: 120,
-//       dimension_module_largeur: 60,
-//       dimension_module_hauteur: 10,
-//       coefficient_temperature_courant: 0.004,
-//       coefficient_temperature_tension: 0.01,
-//       coefficient_temperature_puissance: 0.002,
-//       plage_temperature_fonctionnement: "-40°C à 85°C",
-//       poids_module: 100,
-//       rendement_cellule: 15,
-//       rendement_module: 18,
-//       condition_standard_test: "IEC 61851",
-//       prix: 100,
-//     },
-//     {
-//       fabricant: "PV2",
-//       model: "PV2",
-//       technologie: "Polycristallin",
-//       puissance_crete: 100,
-//       tension_puissance_maximale: 100,
-//       courant_puissance_maximale: 100,
-//       tension_a_vide: 45.5,
-//       courant_court_circuit: 9.5,
-//       tolerance_puissance: 3,
-//       nombre_cellule: 72,
-//       dimension_module_longueur: 120,
-//       dimension_module_largeur: 60,
-//       dimension_module_hauteur: 10,
-//       coefficient_temperature_courant: 0.004,
-//       coefficient_temperature_tension: 0.01,
-//       coefficient_temperature_puissance: 0.002,
-//       plage_temperature_fonctionnement: "-40°C à 85°C",
-//       poids_module: 100,
-//       rendement_cellule: 15,
-//       rendement_module: 18,
-//       condition_standard_test: "IEC 61851",
-//       prix: 100,
-//     },
-//     {
-//       fabricant: "PV3",
-//       model: "PV3",
-//       technologie: "CIS/CIGS",
-//       puissance_crete: 100,
-//       tension_puissance_maximale: 100,
-//       courant_puissance_maximale: 100,
-//       tension_a_vide: 45.5,
-//       courant_court_circuit: 9.5,
-//       tolerance_puissance: 3,
-//       nombre_cellule: 72,
-//       dimension_module_longueur: 120,
-//       dimension_module_largeur: 60,
-//       dimension_module_hauteur: 10,
-//       coefficient_temperature_courant: 0.004,
-//       coefficient_temperature_tension: 0.01,
-//       coefficient_temperature_puissance: 0.002,
-//       plage_temperature_fonctionnement: "-40°C à 85°C",
-//       poids_module: 100,
-//       rendement_cellule: 15,
-//       rendement_module: 18,
-//       condition_standard_test: "IEC 61851",
-//       prix: 100,
-//     },
-//     {
-//       fabricant: "PV4",
-//       model: "PV4",
-//       technologie: "CdTe",
-//       puissance_crete: 100,
-//       tension_puissance_maximale: 100,
-//       courant_puissance_maximale: 100,
-//       tension_a_vide: 45.5,
-//       courant_court_circuit: 9.5,
-//       tolerance_puissance: 3,
-//       nombre_cellule: 72,
-//       dimension_module_longueur: 120,
-//       dimension_module_largeur: 60,
-//       dimension_module_hauteur: 10,
-//       coefficient_temperature_courant: 0.004,
-//       coefficient_temperature_tension: 0.01,
-//       coefficient_temperature_puissance: 0.002,
-//       plage_temperature_fonctionnement: "-40°C à 85°C",
-//       poids_module: 100,
-//       rendement_cellule: 15,
-//       rendement_module: 18,
-//       condition_standard_test: "IEC 61851",
-//       prix: 100,
-//     },
-
-//     // ...
-//   ];
-// }
 
 export default function CellPVComponentManagePage() {
-  //  const components = useAppSelector((state) => state.cellPvComponent.items);
+  const routes = all_routes;
+  const navigate = useNavigate();
+
   const cellPVItems = useSelector((state: any) => state.cellPvComponent.items);
   const [getAllCellPvComponentByOwner, { isLoading }] =
     useLazyGetAllCellPvComponentByOwnerQuery();
@@ -165,11 +66,13 @@ export default function CellPVComponentManagePage() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Dashboard App</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => navigate(routes.dashboard)}>
+                  Dashboard App
+                </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Cell Component</BreadcrumbPage>
+                <BreadcrumbPage>Composant Modules PV</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

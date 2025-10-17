@@ -12,10 +12,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowUpDown,
+  Edit,
   Eye,
   Filter,
   FilterX,
   MoreHorizontal,
+  Trash,
 } from "lucide-react";
 import { z } from "zod";
 import {
@@ -285,10 +287,11 @@ export const createColumns = <T extends Record<string, any>>(
                 className="cursor-pointer"
                 onClick={() => setEditOpen((prev) => !prev)}
               >
+                <Edit className="h-4 w-4 mr-1" />
                 Modifier
               </DropdownMenuItem>
               <DropdownMenuItem onClick={()=>setDetailOpen((prev)=>!prev)} className="hover:bg-transparent hover:text-primary">
-                <Eye className="h-4 w-4 mr-1" />
+                <Eye className="h-4 w-4 mr-1 " />
                 Voir détails
               </DropdownMenuItem>
 
@@ -296,6 +299,7 @@ export const createColumns = <T extends Record<string, any>>(
                 className="cursor-pointer text-red-600"
                 onClick={() => setDeleteOpen((prev) => !prev)}
               >
+                <Trash className="h-4 w-4 mr-1  text-red-600" />
                 Supprimer
               </DropdownMenuItem>
             </DropdownMenuContent>

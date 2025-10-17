@@ -9,6 +9,7 @@ const projectApi = baseApi.injectEndpoints({
         method: "POST",
         body: payload,
       }),
+      invalidatesTags: ["Project"],
     }),
     getProject: builder.query({
       query: (id: string) => ({
@@ -22,6 +23,7 @@ const projectApi = baseApi.injectEndpoints({
         method: "PUT",
         body: payload,
       }),
+      invalidatesTags: ["Project"],
     }),
     uploadProjectProfil: builder.mutation({
       query: (payload: any) => ({
@@ -36,12 +38,21 @@ const projectApi = baseApi.injectEndpoints({
         url: `/api/project/delete/${id}`,
         method: "DELETE",
       }),
+      invalidatesTags: ["Project"],
     }),
     getAllProjectByOwner: builder.query({
       query: () => ({
         url: `/api/project/getAllByOwner`,
         method: "GET",
       }),
+    }),
+    updateProjectStatus: builder.mutation({
+      query: (payload: any) => ({
+        url: `/api/project/updateStatus/${payload.id}`,
+        method: "PUT",
+        body: payload,
+      }),
+      invalidatesTags: ["Project"],
     }),
   }),
 });
@@ -55,6 +66,7 @@ export const {
   useUpdateProjectMutation,
   useDeleteProjectMutation,
   useUploadProjectProfilMutation,
+  useUpdateProjectStatusMutation,
 } = projectApi;
 
 export default projectApi;

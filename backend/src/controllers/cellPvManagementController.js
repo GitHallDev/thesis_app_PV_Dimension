@@ -1,8 +1,10 @@
-const PVModuleComposant = require("../models/pv_module_composant");
-require("dotenv").config();
+import { Op } from "sequelize";
+import PVModuleComposant from "../models/pv_module_composant.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 // Créer un module PV
-const createCellPv = async (req, res) => {
+export const createCellPv = async (req, res) => {
   try {
     // récupération de l'id de l'utilisateur
     const id_owner = req.user.id;
@@ -89,12 +91,16 @@ const createCellPv = async (req, res) => {
 };
 
 // Récupérer tous les modules PV en fonction de l'id de l'utilisateur
-const getAllCellPvByOwner = async (req, res) => {
+export const getAllCellPvByOwner = async (req, res) => {
   // récupération de l'id de l'utilisateur
   const id_owner = req.user.id;
 
   try {
-    const modules = await PVModuleComposant.findAll({ where: { id_owner } });
+    const modules = await PVModuleComposant.findAll({
+      where: {
+        [Op.or]: [{ id_owner }, { is_public: true }]
+      }
+    });
     res.status(200).json({
       success: true,
       message: "Modules récupérés avec succès",
@@ -111,7 +117,7 @@ const getAllCellPvByOwner = async (req, res) => {
 };
 
 // Récupérer un module PV par id
-const getCellPvById = async (req, res) => {
+export const getCellPvById = async (req, res) => {
   try {
     const { id } = req.params;
     const module = await PVModuleComposant.findByPk(id);
@@ -122,7 +128,7 @@ const getCellPvById = async (req, res) => {
       });
     }
     // vérification de l'appartenance de l'utilisateur
-    if (module.id_owner !== req.user.id) {
+    if (module.id_owner !== req.user.id && !module.is_public) {
       return res.status(403).json({
         success: false,
         message: "Vous n'avez pas l'autorisation d'accéder à ce module",
@@ -145,7 +151,7 @@ const getCellPvById = async (req, res) => {
 };
 
 // Mettre à jour un module PV
-const updateCellPv = async (req, res) => {
+export const updateCellPv = async (req, res) => {
   try {
     const { id } = req.params;
     const module = await PVModuleComposant.findByPk(id);
@@ -204,7 +210,7 @@ const updateCellPv = async (req, res) => {
 };
 
 // Supprimer un module PV
-const deleteCellPv = async (req, res) => {
+export const deleteCellPv = async (req, res) => {
   try {
     const { id } = req.params;
     const module = await PVModuleComposant.findByPk(id);
@@ -237,10 +243,10 @@ const deleteCellPv = async (req, res) => {
   }
 };
 
-module.exports = {
-  createCellPv,
-  getAllCellPvByOwner,
-  getCellPvById,
-  updateCellPv,
-  deleteCellPv,
-};
+// module.exports = {
+//   createCellPv,
+//   getAllCellPvByOwner,
+//   getCellPvById,
+//   updateCellPv,
+//   deleteCellPv,
+// };

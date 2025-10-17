@@ -1,8 +1,10 @@
-const OnduleurComposant = require("../models/onduleur_composant");
-require("dotenv").config();
+import { Op } from "sequelize";
+import OnduleurComposant from "../models/onduleur_composant.js";
+import "dotenv/config";
+// require("dotenv").config();
 
 // Créer un module PV
-const createOnduleur = async (req, res) => {
+export const createOnduleur = async (req, res) => {
   try {
     // récupération de l'id de l'utilisateur
     const id_owner = req.user.id;
@@ -80,12 +82,14 @@ const createOnduleur = async (req, res) => {
 };
 
 // Récupérer tous les onduleur en fonction de l'id de l'utilisateur
-const getAllOnduleurByOwner = async (req, res) => {
+export const getAllOnduleurByOwner = async (req, res) => {
   // récupération de l'id de l'utilisateur
   const id_owner = req.user.id;
 
   try {
-    const onduleurs = await OnduleurComposant.findAll({ where: { id_owner } });
+    const onduleurs = await OnduleurComposant.findAll({ where: {
+        [Op.or]: [{ id_owner }, { is_public: true }]
+      } });
     res.status(200).json({
       success: true,
       message: "Onduleurs récupérés avec succès",
@@ -102,7 +106,7 @@ const getAllOnduleurByOwner = async (req, res) => {
 };
 
 // Récupérer un onduleur par id
-const getOnduleurById = async (req, res) => {
+export const getOnduleurById = async (req, res) => {
   try {
     const { id } = req.params;
     const onduleur = await OnduleurComposant.findByPk(id);
@@ -113,7 +117,7 @@ const getOnduleurById = async (req, res) => {
       });
     }
     // vérification de l'appartenance de l'utilisateur
-    if (onduleur.id_owner !== req.user.id) {
+    if (onduleur.id_owner !== req.user.id && !onduleur.is_public) {
       return res.status(403).json({
         success: false,
         message: "Vous n'avez pas l'autorisation d'accéder à cet onduleur",
@@ -136,7 +140,7 @@ const getOnduleurById = async (req, res) => {
 };
 
 // Mettre à jour un onduleur
-const updateOnduleur = async (req, res) => {
+export const updateOnduleur = async (req, res) => {
   try {
     const { id } = req.params;
     const onduleur = await OnduleurComposant.findByPk(id);
@@ -203,7 +207,7 @@ const updateOnduleur = async (req, res) => {
 };
 
 // Supprimer un onduleur
-const deleteOnduleur = async (req, res) => {
+export const deleteOnduleur = async (req, res) => {
   try {
     const { id } = req.params;
     const onduleur = await OnduleurComposant.findByPk(id);
@@ -236,10 +240,10 @@ const deleteOnduleur = async (req, res) => {
   }
 };
 
-module.exports = {
-  createOnduleur,
-  getAllOnduleurByOwner,
-  getOnduleurById,
-  updateOnduleur,
-  deleteOnduleur,
-};
+// module.exports = {
+//   createOnduleur,
+//   getAllOnduleurByOwner,
+//   getOnduleurById,
+//   updateOnduleur,
+//   deleteOnduleur,
+// };

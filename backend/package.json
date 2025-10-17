@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "build": "echo \"No build step defined\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,11 @@
     "multer": "^2.0.2",
     "nodemon": "^3.1.10",
     "pg": "^8.16.2",
+    "puppeteer": "^24.25.0",
     "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4",
+    "vitest": "^3.2.4"
   }
 }

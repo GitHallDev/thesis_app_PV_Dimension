@@ -12,7 +12,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { TrendingUp} from "lucide-react";
+import { TrendingUp } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -76,7 +76,7 @@ export const SunPathYearData = (
   // Plage des dates de nos données
   const startDate = new Date(Date.UTC(startYear, 0, 0, 0, 0));
   const endDate = new Date(Date.UTC(endYear, 12, 31, 23, 59));
-  const stepMinutes = 60;
+  const stepMinutes = 50;
 
   while (startDate <= endDate) {
     // convertion de la date en date astronomique
@@ -95,7 +95,7 @@ export const SunPathYearData = (
     });
     startDate.setUTCMinutes(startDate.getUTCMinutes() + stepMinutes);
   }
-  console.log("resultat de point: ", result);
+  // console.log("resultat de point: ", result);
   return result;
 };
 
@@ -194,25 +194,63 @@ const CustomPoint = (props: any) => {
   );
 };
 
-export const ChartLineMultiple = () => {
-  const data = SunPathYearData(45.75, 2.85, 0, 2024, 2024);
+export const ChartLineMultiple = ({
+  lat,
+  long,
+  alt,
+  startYear,
+  endYear,
+}: {
+  lat: number;
+  long: number;
+  alt: number;
+  startYear: number;
+  endYear: number;
+}) => {
+  const data = SunPathYearData(lat, long, alt, startYear, endYear);
 
   const azimuthValues = data.map((d) => d.azimuth);
   const minAzimuth = Math.min(...azimuthValues);
   const maxAzimuth = Math.max(...azimuthValues);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Line Chart - Multiple</CardTitle>
-        <CardDescription>Courbe Solaire</CardDescription>
+    <Card className="w-full h-full">
+      <CardHeader className="flex flex-col items-stretch border-b !p-0 h-30 sm:flex-row">
+        <div className="flex flex-1 flex-col justify-center items-center gap-4 px-6 pb-3 sm:pb-0">
+          <CardTitle className="text-2xl font-bold">
+            Courbe solaire pour{" "}
+            {startYear === endYear ? startYear : `${startYear}-${endYear}`}
+          </CardTitle>
+          {/* <CardDescription>Courbe Solaire</CardDescription> */}
+          <div className="flex items-center justify-between w-full ">
+            <p>
+              <strong className="font-medium text-muted-foreground">
+                Latitude:
+              </strong>{" "}
+              {lat}
+            </p>
+            <p>
+              <strong className="font-medium text-muted-foreground">
+                Longitude:
+              </strong>{" "}
+              {long}
+            </p>
+            <p>
+              <strong className="font-medium text-muted-foreground">
+                Altitude:
+              </strong>{" "}
+              {alt}
+            </p>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
           <ScatterChart
-            width={900}
-            height={300}
-            margin={{ top: 20, right: 20, bottom: 20, left: 20 }}
+          className=""
+            // width={1000}
+            // height={800}
+            // margin={{ top: 10, right: 10, bottom: 10, left: 10 }}
           >
             <CartesianGrid />
             <XAxis type="number" dataKey="azimuth" name="Azimuth" unit="°" />
@@ -247,18 +285,6 @@ export const ChartLineMultiple = () => {
           </ScatterChart>
         </ChartContainer>
       </CardContent>
-      {/* <CardFooter>
-        <div className="flex w-full items-start gap-2 text-sm">
-          <div className="grid gap-2">
-            <div className="flex items-center gap-2 leading-none font-medium">
-              Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
-            </div>
-            <div className="text-muted-foreground flex items-center gap-2 leading-none">
-              Showing total visitors for the last 6 months
-            </div>
-          </div>
-        </div>
-      </CardFooter> */}
     </Card>
   );
 };

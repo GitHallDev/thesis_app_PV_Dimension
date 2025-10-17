@@ -1,7 +1,7 @@
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../config/db");
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
-const PVModuleComposant = sequelize.define(
+ const PVModuleComposant = sequelize.define(
   "PVModuleComposant",
   {
     id: {
@@ -114,9 +114,17 @@ const PVModuleComposant = sequelize.define(
     },
     id_owner: {
       type: DataTypes.UUID,
+      references: {
+        model: "Users",
+        key: "id",
+      },
       allowNull: false,
     },
-
+    is_public: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    }
   },
   {
     tableName: "pv_module_composant",
@@ -124,5 +132,5 @@ const PVModuleComposant = sequelize.define(
     updatedAt: false,
   }
 );
-
-module.exports = PVModuleComposant;
+export default PVModuleComposant;
+// module.exports = PVModuleComposant;

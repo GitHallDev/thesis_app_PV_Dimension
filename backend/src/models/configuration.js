@@ -1,7 +1,7 @@
 // src/models/configuration.js
 
-const { DataTypes } = require("sequelize");
-const { sequelize } = require("../config/db");
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
 const Configuration = sequelize.define(
   "Configuration",
@@ -49,15 +49,14 @@ const Configuration = sequelize.define(
       type: DataTypes.INTEGER,
       defaultValue: 1,
     },
-    inputs: {
-      type: DataTypes.JSONB,
-      defaultValue: {},
+    system_voltage: {
+      type: DataTypes.NUMERIC,
+      allowNull: true,
+      defaultValue: 24,
     },
-    notes: {
-      type: DataTypes.TEXT,
-    },
-    input_checksum: {
-      type: DataTypes.STRING,
+    type: {
+      type: DataTypes.ENUM("off-grid", "grid-tied"),
+      defaultValue: "off-grid",
     },
     locked_at: {
       type: DataTypes.DATE,
@@ -79,4 +78,5 @@ const Configuration = sequelize.define(
   }
 );
 
-module.exports = Configuration;
+export default Configuration
+// module.exports = Configuration;

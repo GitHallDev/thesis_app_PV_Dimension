@@ -200,6 +200,8 @@ import MapClickSetter from "@/components/map/map-click-setter";
 
 export default function Map() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  // const navigate = useNavigate();
+  // const routes = all_routes;
 
   return (
     <>
@@ -213,7 +215,7 @@ export default function Map() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">
+                <BreadcrumbLink onClick={() => navigate(routes.dashboard)}>
                   Dashboard App
                 </BreadcrumbLink>
               </BreadcrumbItem>

@@ -10,12 +10,10 @@ interface OrientationDialProps {
 
 const RADIUS = 80;
 
-const OrientationDial: React.FC<OrientationDialProps> = () => {
-  const [orientation, setOrientation] = useState(0);
-
+const OrientationDial: React.FC<OrientationDialProps> = ({ orientation, onChange }) => {
   const handleOrientationChange = useCallback((angle: number) => {
-    setOrientation(angle);
-  }, []);
+    onChange(angle);
+  }, [onChange]);
 
   const getOrientationPoint = () => {
     const radius = 80;

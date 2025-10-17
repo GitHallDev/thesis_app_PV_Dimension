@@ -19,10 +19,13 @@ import { toast } from "sonner";
 import { useSelector } from "react-redux";
 import { ProjectDataTable } from "./project_table";
 import { CreateProjectSheet } from "./create_project_sheet";
+import { all_routes } from "@/routers/all_routes";
+import { useNavigate } from "react-router";
 // import { useAppSelector } from "@/redux/store";
 
 export default function ProjectManagePage() {
-
+  const routes = all_routes;
+  const navigate = useNavigate();
   const projectItems = useSelector((state: any) => state.project.items);
   const [getAllProjectByOwner, { isLoading }] =
     useLazyGetAllProjectByOwnerQuery();
@@ -61,11 +64,13 @@ export default function ProjectManagePage() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Dashboard App</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => navigate(routes.dashboard)}>
+                  Dashboard App
+                </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Project management</BreadcrumbPage>
+                <BreadcrumbPage>Gestionnaire de Projet</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -79,7 +84,7 @@ export default function ProjectManagePage() {
           <p className="text-lg text-slate-600 dark:text-slate-300 mb-8">
             Gérez votre base de données de projets
           </p>
-            <CreateProjectSheet />
+          <CreateProjectSheet />
         </div>
 
         <ProjectDataTable

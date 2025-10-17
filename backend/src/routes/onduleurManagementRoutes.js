@@ -1,15 +1,15 @@
 // src/routes/onduleurManagementRoutes.js
 
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { authenticate } = require("../middlewares/authMiddleware");
-const {
+import { authenticate } from "../middlewares/authMiddleware.js";
+import {
   getOnduleurById,
   updateOnduleur,
   deleteOnduleur,
   createOnduleur,
   getAllOnduleurByOwner,
-} = require("../controllers/onduleurManagementController");
+} from "../controllers/onduleurManagementController.js";
 
 // récupérer un onduleur par id
 router.get("/get/:id", authenticate, getOnduleurById);
@@ -23,4 +23,4 @@ router.get("/getAllByOwner", authenticate, getAllOnduleurByOwner);
 // créer un onduleur
 router.post("/create", authenticate, createOnduleur);
 
-module.exports = router;
+export default router;

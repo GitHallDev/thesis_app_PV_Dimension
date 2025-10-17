@@ -19,8 +19,13 @@ import { InverterDataTable } from "./inverter_table";
 import AddInverterModal from "./add_inverter_modal";
 import { toast } from "sonner";
 import { useSelector } from "react-redux";
+import { all_routes } from "@/routers/all_routes";
+import { useNavigate } from "react-router";
 
 export default function InverterComponentManagePage() {
+  const routes = all_routes;
+  const navigate = useNavigate();
+
   const inverterItems = useSelector(
     (state: any) => state.inverterComponent.items
   );
@@ -61,11 +66,13 @@ export default function InverterComponentManagePage() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Dashboard App</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => navigate(routes.dashboard)}>
+                  Dashboard App
+                </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Inverter Component</BreadcrumbPage>
+                <BreadcrumbPage>Composant Onduleurs</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

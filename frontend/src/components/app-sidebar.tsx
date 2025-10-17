@@ -58,12 +58,12 @@ const data = {
       ],
     },
     {
-      title: "Models",
+      title: "Composants",
       url: "#",
       icon: Bot,
       items: [
         {
-          title: "PV modules ",
+          title: "Modules PV ",
           url: all_routes.manageCellPV,
         },
         {
@@ -71,9 +71,13 @@ const data = {
           url: all_routes.manageInverter,
         },
         {
-          title: "Regulator",
+          title: "Regulateurs",
           url: all_routes.manageRegulator,
         },
+        {
+          title: "Batteries",
+          url: all_routes.manageBatterie,
+        }
       ],
     },
     {
@@ -136,11 +140,11 @@ const data = {
     },
   ],
   projects: [
-    {
-      name: "Design & Simulation",
-      url: all_routes.createProject,
-      icon: Frame,
-    },
+    // {
+    //   name: "Design & Simulation",
+    //   url: all_routes.createProject,
+    //   icon: Frame,
+    // },
     {
       name: "Recent Project",
       url: "#",

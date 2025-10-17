@@ -11,12 +11,18 @@ import RecoverPassword from "@/auth/RecoverPassword";
 import Map from "@/location/map";
 import Profil from "@/auth/Profil";
 import App from "@/App";
-import CreateProject from "@/projects/createProject";
+import DimensionProject from "@/projects/dimensionProject";
 import CellPVComponentManagePage from "@/components_manage/cellPVComponent";
 import Dashboard from "@/dashboard";
 import InverterComponentManagePage from "@/components_manage/inverterComponent";
 import RegulatorComponentManagePage from "@/components_manage/regulatorComponent";
 import ProjectManagePage from "@/projects";
+import BatterieComponentManagePage from "@/components_manage/batterieComponent";
+import NotFound from "@/core/common/404_page";
+import UserManager from "@/admin Interface/userManager";
+import DimensionResultPage from "@/dimensionning/pageDimensionResult";
+import SolarSystemSpinner from "@/core/common/loader";
+
 const routes = all_routes;
 
 export const publicRoutes = [
@@ -41,6 +47,7 @@ export const publicRoutes = [
     route: Route,
     permissions: [],
   },
+
 ];
 
 export const privateRoutes = [
@@ -58,8 +65,7 @@ export const privateRoutes = [
   },
   {
     path: routes.profileSetting,
-    element: <CreateProject />,
-    // <Profil />,
+    element: <Profil />,
     route: Route,
     permissions: [],
   },
@@ -80,12 +86,40 @@ export const privateRoutes = [
     element: <RegulatorComponentManagePage />,
     route: Route,
     permissions: [],
+  },{
+    path:routes.dimensionProject,
+    element:<DimensionProject />,
+    route:Route,
+    permissions:[],
+  },
+  {
+    path:routes.configurationResult,
+    element: <DimensionResultPage />,
+     route:Route,
+    permissions:[],
   },
   {
     path: routes.manageProject,
     element: <ProjectManagePage />,
-    // <CreateProject />,
     route: Route,
     permissions: [],
   },
+  {
+    path: routes.manageBatterie,
+    element: <BatterieComponentManagePage />,
+    route: Route,
+    permissions: [],
+  },
+  {
+    path: routes.manageUser,
+    element: <UserManager />,
+    route: Route,
+    permissions: [],
+  },
+  {
+    path: routes.spinner,
+    element: <SolarSystemSpinner />,
+    route: Route,
+    permissions: [],
+  }
 ];

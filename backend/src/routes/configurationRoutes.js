@@ -1,24 +1,18 @@
 // src/routes/configurationRoutes.js
 
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const {
+import {
   CreateConfiguration,
   ListConfigurations,
   ConfigurationDetails,
   updateConfiguration,
-  lockedConfiguration,
+  // lockedConfiguration,
   duplicateConfiguration,
   archiveConfiguration,
-} = require("../controllers/configurationController");
+} from "../controllers/configurationController.js";
 
-const {
-    RunSimulation,
-    RunHistoryByConfig,
-    RunDetails,
-} = require("../controllers/runController");
-
-const { authenticate } = require("../middlewares/authMiddleware");
+import { authenticate } from "../middlewares/authMiddleware.js";
 
 // CRUD de base de configurations
 
@@ -43,7 +37,7 @@ router.get("/configurations/:id", authenticate, ConfigurationDetails);
 router.patch("/configurations/:id", authenticate, updateConfiguration);
 
 // verouiller une configuration
-router.post("/configurations/:id/lock", authenticate, lockedConfiguration);
+// router.post("/configurations/:id/lock", authenticate, lockedConfiguration);
 
 // cloner une configuration
 router.post(
@@ -55,19 +49,7 @@ router.post(
 // archiver/supprimer une configuration
 router.delete("/configurations/:id", authenticate, archiveConfiguration);
 
-// Endpoints pour les simulations
-
-// lancer une simulation (synchro simple ou file jobs)
-router.post("/configurations/:id/run", authenticate,RunSimulation);
-
-// historique des runs d'une configuration
-router.get("/configurations/:id/runs", authenticate,RunHistoryByConfig);
-
-// resultats détaillés (incl timeseries paginées)
-router.get("/configurations/runs/:runId/results", authenticate,RunDetails
-);
-
 // générer un rapport
 router.post("/configurations/runs/:runId/report", authenticate);
 
-module.exports = router;
+export default router;

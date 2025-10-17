@@ -10,24 +10,44 @@ import { InfoIcon, ArrowLeftIcon, ArrowRightIcon, Loader2 } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@radix-ui/react-separator";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import OrientationDial from "@/components/orientationDial";
 import InclinationDial from "@/components/inclinationDial";
+import ConsommationProfile from "../dimensionning/ConsommationProfile";
+import { PvModuleDesign } from "../dimensionning/PvModuleDesign";
+import { BatteryDesign } from "../dimensionning/BatteryDesign";
+import { RegulatorDesign } from "../dimensionning/RegulatorDesign";
+import { InverterDesign } from "../dimensionning/InverterDesign";
+import{ DimensionResults }from "../dimensionning/DimensionResults";
+import { useGetConfigurationQuery } from "@/redux/configurationApi/configurationApi";
+import { all_routes } from "@/routers/all_routes";
 
-const createProject = () => {
+const DimensionProject = () => {
+  // Get configId from URL params
+  const params = new URLSearchParams(window.location.search);
+  const configId = params.get("configId") || "";
+
+  const {
+    data: configuration,
+    isLoading: isLoadingConfig,
+    error: configError,
+  } = useGetConfigurationQuery(configId, { skip: !open });
+const routes = all_routes
+  useEffect(() => {
+    if (configError) console.log("error: ", configError);
+  }, [configError]);
+
   // Initalisation des states nécessaire
   const [currentStep, setCurrentStep] = useState(1);
-  const maxStep = 6;
+  const maxStep = 5;
 
   const [isCalculating, setIsCalculating] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
-  // test
-  const [inclination, setInclination] = useState(0);
-  const [orientation, setOrientation] = useState(0);
+
 
   const nextStep = () => {
     if (currentStep < maxStep) {
@@ -49,6 +69,12 @@ const createProject = () => {
     }, 3000);
   };
 
+  // Afficher les résultats après le calcul
+  if (showResults) {
+    return <DimensionResults configId={configId} projectId={configuration?.project_id || ""} />;
+  }
+
+  
   return (
     <>
       <header className="flex h-16 shrink-0 items-center gap-2">
@@ -61,17 +87,13 @@ const createProject = () => {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">
-                  {/* Building Your Application */}
+                <BreadcrumbLink href={routes.dashboard}>
                   Dashboard App
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>
-                  {/* Data Fetching */}
-                  Create Project
-                </BreadcrumbPage>
+                <BreadcrumbPage>Dimensionnement Configuration</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -105,13 +127,18 @@ const createProject = () => {
             <CardHeader>
               <CardTitle className="flex items-center text-2xl">
                 <i className="fas fa-cog mr-3 text-primary"></i>
-                {currentStep === 1 && "Surface Disponible"}
-                {currentStep === 2 && "Inclinaison & Orientation"}
-                {currentStep === 3 && "Localisation Géographique"}
+                {/* {currentStep === 1 && "Surface Disponible"} */}
+                {/* {currentStep === 2 && "Inclinaison & Orientation"} */}
+                {/* {currentStep === 3 && "Localisation Géographique"} */}
+                {currentStep === 1 && "Profil de Consommation"}
+                {currentStep === 2 && "Dimensionnement des Modules PV"}
+                {currentStep === 3 && "Dimensionnement des Régulateurs"}
+                {currentStep === 4 && "Dimensionnement des Onduleurs"}
+                {currentStep === 5 && "Dimensionnement des Batteries"}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {currentStep === 1 && (
+              {/* {currentStep === 1 && (
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -127,16 +154,15 @@ const createProject = () => {
                   </div>
                   <div className="bg-blue-50 p-4 rounded-lg">
                     <p className="text-sm text-blue-800 flex">
-                      {/* <i className="fas fa-info-circle mr-2"></i> */}
                       <InfoIcon className="size-4" />
                       Mesurez la surface de votre toiture ou terrain disponible
                       pour l'installation des panneaux solaires.
                     </p>
                   </div>
                 </div>
-              )}
+              )} */}
 
-              {currentStep === 2 && (
+              {/* {currentStep === 2 && (
                 <>
                   <div className="flex ">
                     <InclinationDial
@@ -149,6 +175,48 @@ const createProject = () => {
                     />
                   </div>
                 </>
+              )} */}
+              {currentStep === 1 && (
+                <ConsommationProfile
+                  configId={configId}
+                  open={currentStep === 1}
+                  onProfileCreated={() => {
+                    nextStep();
+                  }}
+                />
+              )}
+              {currentStep === 2 && (
+                <PvModuleDesign
+                  configId={configId}
+                  onDesignCompleted={() => {
+                    nextStep();
+                  }}
+                />
+              )}
+              {currentStep === 3 && (
+                <RegulatorDesign
+                  configId={configId}
+                  onDesignCompleted={() => {
+                    nextStep();
+                  }}
+                />
+              )}
+              {currentStep === 4 && (
+                <InverterDesign
+                  configId={configId}
+                  onDesignCompleted={() => {
+                    nextStep();
+                  }}
+                />
+              )}
+              {currentStep === 5 && (
+                <BatteryDesign
+                  configId={configId}
+                  system_voltage={configuration?.system_voltage ?? 48}
+                  onDesignCompleted={() => {
+                    nextStep();
+                  }}
+                />
               )}
               <div className="flex justify-between pt-6">
                 <Button
@@ -197,4 +265,4 @@ const createProject = () => {
   );
 };
 
-export default createProject;
+export default DimensionProject;

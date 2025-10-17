@@ -46,9 +46,9 @@ const Footer = () => {
                   <Input
                     type="email"
                     placeholder="Votre email"
-                    className="bg-black-700 border-slate-600 text-white placeholder:text-slate-400 flex-1"
+                    className="bg-white border-2 border-black text-white placeholder:text-slate-400 flex-1"
                   />
-                  <Button className="bg-black hover:bg-accent/90 hover:text-black px-4">
+                  <Button className="bg-black border hover:bg-accent/90 text-white hover:text-black px-4 hover:border-black hover:cursor-pointer">
                    S'abonner
                   </Button>
                 </div>

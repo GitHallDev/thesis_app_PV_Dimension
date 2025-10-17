@@ -32,7 +32,7 @@ const projectSlice = createSlice({
 
     // getOne
     // builder.addMatcher(
-    //   regulatorComponentApi.endpoints.getRegulatorComponent.matchFulfilled,
+    //   projectApi.endpoints.getProject.matchFulfilled,
     //   (state, { payload }) => {
     //     const index = state.items.findIndex((c) => c.id === payload.id);
     //     if (index >= 0) {
@@ -68,6 +68,17 @@ const projectSlice = createSlice({
       (state, { meta }) => {
         const id = meta.arg.originalArgs as string;
         state.items = state.items.filter((c) => c.id !== id);
+      }
+    );
+
+    // updateStatus
+    builder.addMatcher(
+      projectApi.endpoints.updateProjectStatus.matchFulfilled,
+      (state, { payload }) => {
+        const index = state.items.findIndex((c) => c.id === payload.data.id);
+        if (index >= 0) {
+          state.items[index] = payload.data;
+        }
       }
     );
   },

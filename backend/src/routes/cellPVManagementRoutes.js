@@ -1,15 +1,15 @@
 // src/routes/cellPVManagementRoutes.js
 
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { authenticate } = require("../middlewares/authMiddleware");
-const {
+import { authenticate } from "../middlewares/authMiddleware.js";
+import {
   getCellPvById,
   updateCellPv,
   deleteCellPv,
   createCellPv,
   getAllCellPvByOwner,
-} = require("../controllers/cellPvManagementController");
+} from "../controllers/cellPvManagementController.js";
 
 // récupérer un module PV par id
 router.get("/get/:id", authenticate, getCellPvById);
@@ -23,4 +23,4 @@ router.get("/getAllByOwner", authenticate, getAllCellPvByOwner);
 // créer un module PV
 router.post("/create", authenticate, createCellPv);
 
-module.exports = router;
+export default router;

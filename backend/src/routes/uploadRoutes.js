@@ -1,10 +1,10 @@
 // src/routes/uploadRoutes.js
 
-const express = require("express");
-const upload = require("../utils/multerConfig");
+import express from "express";
+import upload from "../utils/multerConfig.js";
 const router = express.Router();
-const { authenticate } = require("../middlewares/authMiddleware");
-const { uploadProjectProfile } = require("../controllers/projectController");
+import { authenticate } from "../middlewares/authMiddleware.js";
+import { uploadProjectProfile } from "../controllers/projectController.js";
 
 router.post(
   "/project_profile",
@@ -12,4 +12,4 @@ router.post(
   upload.single("file"),
   uploadProjectProfile
 );
-module.exports = router;
+export default router;

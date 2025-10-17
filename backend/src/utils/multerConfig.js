@@ -1,7 +1,7 @@
 // src/utils/multerConfig.js
 
-const multer = require("multer");
-const path = require("path"); // module natif de Node.js pour gérer les chemins de fichiers
+import multer from "multer";
+import path from "path"; // module natif de Node.js pour gérer les chemins de fichiers
 
 // On utilise le stockage en mémoire
 const storage = multer.memoryStorage();
@@ -63,4 +63,5 @@ const upload = multer({
   fileFilter: checkFileType,
 });
 
-module.exports = upload;
+export default upload;
+// module.exports = upload;

@@ -21,7 +21,7 @@ import {
   type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { Search, FilterX } from "lucide-react";
+import { Search, FilterX, ChevronsLeft, ChevronsRight , ChevronRight,ChevronLeft} from "lucide-react";
 import { useState } from "react";
 import {
   Select,
@@ -74,13 +74,14 @@ const GenericDataTable = (props: any) => {
   });
 
   return (
-    <div className="space-y-4 ">
-      <div className="flex items-center justify-between overflow-auto">
-        <div className="flex items-center space-x-2 flex-1 max-w-[300px] ">
+    <div className="space-y-4 w-full m-2 ">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-2 flex-1 max-w-[400px]">
           <div className="relative">
-            <div className="flex  gap-4">
+            <div className="flex relative gap-4">
               <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
+                className="absolute top-0 left-0 w-full h-full pl-10"
                 placeholder="Rechercher ..."
                 value={globalFilter}
                 onChange={(event) => setGlobalFilter(event.target.value)}
@@ -139,9 +140,9 @@ const GenericDataTable = (props: any) => {
         </div>
       </div>
 
-      <div className="rounded-lg border border-primary-foreground shadow-sm">
+      <div className="rounded-lg border shadow-sm  overflow-auto">
         <Table>
-          <TableHeader className="">
+          <TableHeader className="bg-accent text-primary">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
@@ -160,7 +161,7 @@ const GenericDataTable = (props: any) => {
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody>
+          <TableBody  className="max-h-[30vh] overflow-auto">
             {isLoading && (
               <TableRow>
                 <TableCell
@@ -173,11 +174,13 @@ const GenericDataTable = (props: any) => {
             )}
             {!isLoading &&
               (table.getRowModel().rows?.length ? (
-                table.getRowModel().rows.map((row) => (
+                table.getRowModel().rows.map((row, index) => (
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
-                    className="hover:bg-secondary transition-colors hover:rounded-lg"
+                    className={`hover:bg-secondary hover:text-primary transition-colors hover:rounded-lg ${
+                      index % 2 === 0 ? "bg-primary-foreground" : ""
+                    }`}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id} className="px-6 py-4">
@@ -238,7 +241,7 @@ const GenericDataTable = (props: any) => {
                   : "cursor-pointer"
               }
             >
-              {"<<"}
+              <ChevronsLeft />
             </Button>
             <Button
               variant="outline"
@@ -251,7 +254,7 @@ const GenericDataTable = (props: any) => {
                   : "cursor-pointer"
               }
             >
-              {"<"}
+              <ChevronLeft />
             </Button>
           </div>
 
@@ -278,7 +281,7 @@ const GenericDataTable = (props: any) => {
                   : "cursor-pointer"
               }
             >
-              {">"}
+              <ChevronRight />
             </Button>
             <Button
               variant="outline"
@@ -291,7 +294,7 @@ const GenericDataTable = (props: any) => {
                   : "cursor-pointer"
               }
             >
-              {">>"}
+              <ChevronsRight />
             </Button>
           </div>
         </div>

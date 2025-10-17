@@ -1,7 +1,7 @@
 // src/models/config_pv_array.js
 
-const { DataTypes, JSONB } = require("sequelize");
-const { sequelize } = require("../config/db");
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
 const ConfigPVArray = sequelize.define(
   "ConfigPVArray",
@@ -19,28 +19,12 @@ const ConfigPVArray = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    module_catalog: {
+    module_id: {
       type: DataTypes.UUID,
       allowNull: false,
     },
     module_datasheet: {
       type: DataTypes.JSONB,
-      allowNull: true,
-    },
-    module_name: {
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    module_power_w: {
-      type: DataTypes.NUMERIC,
-      allowNull: false,
-    },
-    modules_in_series: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-    },
-    strings_in_parallel: {
-      type: DataTypes.INTEGER,
       allowNull: false,
     },
     tilt_deg: {
@@ -51,13 +35,18 @@ const ConfigPVArray = sequelize.define(
       type: DataTypes.NUMERIC,
       allowNull: false,
     },
-    total_power_w: {
+    cell_number: {
       type: DataTypes.NUMERIC,
       allowNull: false,
     },
-    sahding: {
+    shading: {
       type: DataTypes.JSONB,
       allowNull: true,
+    },
+    loss: {
+      type: DataTypes.NUMERIC,
+      allowNull: true,
+      defaultValue: 14,
     },
   },
   {
@@ -72,3 +61,5 @@ const ConfigPVArray = sequelize.define(
     ],
   }
 );
+export default ConfigPVArray
+// module.exports = ConfigPVArray;

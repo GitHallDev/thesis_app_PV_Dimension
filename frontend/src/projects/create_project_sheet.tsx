@@ -1,4 +1,5 @@
-import { BorderTrail } from "@/components/motion-primitives/border-trail";
+import { GlowEffect } from "@/components/motion-primitives/glow-effect";
+// import { BorderTrail } from "@/components/motion-primitives/border-trail";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +35,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import createProject from "./createProject";
+import createProject from "./dimensionProject";
 import {
   useCreateProjectMutation,
   useUploadProjectProfilMutation,
@@ -113,11 +114,13 @@ export function CreateProjectSheet() {
       );
     } catch (error) {
       console.log("Error: Create projet ", error);
-
-      const error_custom: any = error;
+if(error){
+        const error_custom:any=error
       toast.error(
-        error_custom?.data?.message || "Erreur lors de la création du projet"
-      );
+        error_custom?.data?.message ||
+          error_custom?.data?.error ||
+         "Erreur lors de la création du projet"
+      );}
     }
   };
   // getCurrentLocation
@@ -221,17 +224,23 @@ export function CreateProjectSheet() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          size="lg"
-          className="  relative inline-flex bg-transparent items-center text-black dark:text-white gap-2  hover:cursor-pointer hover:bg-transparent "
-        >
-          <BorderTrail
-            className="bg-linear-to-l from-blue-300 via-orange-500 to-blue-300 animate-pulse blur-xl hover:blur-3xl dark:from-orange-500 dark:via-blue-500 dark:to-blue-700  "
-            size={300}
+        <div className="relative w-fit mx-auto">
+          <GlowEffect
+            colors={["#FF5733", "#33FF57", "#3357FF", "#F1C40F"]}
+            mode="colorShift"
+            blur="soft"
+            duration={3}
+            scale={0.9}
           />
-          <Plus className="w-4 h-4" />
-          Créer Projet
-        </Button>
+          <Button
+          // variant={"secondary"}
+            size="lg"
+              className="relative inline-flex items-center gap-1 rounded-md bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-50 outline outline-1 outline-[#fff2f21f] hover:cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Créer Projet
+          </Button>
+        </div>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-[900px]  flex flex-col">
         <SheetHeader>

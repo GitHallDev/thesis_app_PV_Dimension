@@ -8,6 +8,11 @@ const authApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
+      // vide le cache
+       async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(baseApi.util.resetApiState());
+      },
     }),
     register: builder.mutation({
       query: (data) => ({
@@ -28,6 +33,11 @@ const authApi = baseApi.injectEndpoints({
         url: "/api/auth/logout",
         method: "POST",
       }),
+      // vide le cache
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(baseApi.util.resetApiState());
+      },
     }),
   }),
 });

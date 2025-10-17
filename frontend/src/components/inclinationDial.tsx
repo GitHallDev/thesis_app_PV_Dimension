@@ -10,13 +10,11 @@ interface InclinationDialProps {
 
 const RADIUS = 80;
 
-const InclinationDial: React.FC<InclinationDialProps> = () => {
-  const [inclination, setInclination] = useState(90);
-
+const InclinationDial: React.FC<InclinationDialProps> = ({ inclination, onChange }) => {
   const handleInclinationChange = useCallback((angle: number) => {
     const clampedAngle = Math.max(0, Math.min(90, angle));
-    setInclination(clampedAngle);
-  }, []);
+    onChange(clampedAngle);
+  }, [onChange]);
 
   const getInclinationPoint = () => {
     const radius = 80;

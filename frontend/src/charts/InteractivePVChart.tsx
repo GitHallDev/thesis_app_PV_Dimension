@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import React from "react";
 
-import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import {
   Card,
@@ -195,20 +195,20 @@ const chartConfig = {
   //   color: "var(--chart-2)",
   // },
   yearly: {
-    label: "Year",
+    label: "Année",
     color: "var(--chart-3)",
   },
   monthly: {
-    label: "Month",
+    label: "Mois",
     color: "var(--chart-4)",
   },
   daily: {
-    label: "Day",
+    label: "Jour",
     color: "var(--chart-5)",
   },
 } satisfies ChartConfig;
 
-export function InteractivePVChart() {
+export function InteractivePVChart({data}: {data: string}) {
   const [activeChart, setActiveChart] =
     useState<keyof typeof chartConfig>("monthly");
 
@@ -233,11 +233,12 @@ export function InteractivePVChart() {
 
   // charger les données dans le localStorage une seule fois
   useEffect(() => {
-    const raw = localStorage.getItem("pvGisData");
+    // const raw = localStorage.getItem("pvGisData");
+    
+    // if (!raw) return;
+    if(!data) return;
 
-    if (!raw) return;
-
-    const hourlyData: RawData[] = JSON.parse(raw)["outputs"]["hourly"];
+    const hourlyData: RawData[] = JSON.parse(data)["outputs"]["hourly"];
 
     const grouped: Record<string, number> = {};
 
@@ -264,7 +265,8 @@ export function InteractivePVChart() {
       value,
     }));
     setChartData(groupedArray);
-  }, [activeChart]);
+    console.log("groupedArray: ", groupedArray);
+  }, [activeChart,data]);
 
   useEffect(() => {
     if (activeChart === "daily") {
@@ -275,7 +277,7 @@ export function InteractivePVChart() {
         );
       } else {
         if (chartData[0])
-          console.log("premiere mois: ", chartData[0].date.slice(0, 7));
+          // console.log("premiere mois: ", chartData[0].date.slice(0, 7));
         setFilteredData(
           chartData.filter((item) =>
             item.date.startsWith(chartData[0].date.slice(0, 7))
@@ -308,16 +310,19 @@ export function InteractivePVChart() {
 
 // Card balise enlever: sm:w-[600px]
   return (
-    <Card className="py-4 sm:py-0 my-4 sm:my-0 w-full h-full"> 
+    <Card className=" w-full "> 
       <CardHeader className="flex flex-col items-stretch border-b !p-0 sm:flex-row">
-        <div className="flex flex-1 flex-col justify-center gap-1 px-6 pb-3 sm:pb-0">
-          <CardTitle>Line Chart - Interactive</CardTitle>
+        <div
+         className="flex flex-1 flex-col justify-center gap-1 px-6 pb-3 sm:pb-0">
+          <CardTitle>Irradiation PVGIS</CardTitle>
           <CardDescription>
             {"Date:" }
 
               {/* Selecte pour les mois */}
                 {activeChart === "daily" && (
-                  <select onChange={(e) => setSelectedMonth(e.target.value)}>
+                  <select onChange={(e) => setSelectedMonth(e.target.value)} 
+                  className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 scrollbar-hide"
+                  >
                     {[...new Set(chartData.map((d) => d.date.slice(0, 7)))].map(
                       (month) => (
                         <option key={month} value={month}>
@@ -328,7 +333,9 @@ export function InteractivePVChart() {
                   </select>
                 )}{
                   activeChart === "monthly"&& (
-                    <select onChange={(e) => setSlectedYear(e.target.value)}>
+                    <select onChange={(e) => setSlectedYear(e.target.value)}
+                  className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+                    >
                       {[
                         ...new Set(chartData.map((d) => d.date.slice(0, 4))),
                       ].map((year) => (
@@ -341,7 +348,7 @@ export function InteractivePVChart() {
                 }
           </CardDescription>
         </div>
-        <div className="flex">
+        <div className="flex overflow-auto scrollbar-hide">
           {["daily", "yearly", "monthly"].map((key) => {
             const chart = key as keyof typeof chartConfig;
             return (
@@ -358,8 +365,8 @@ export function InteractivePVChart() {
                 </span>
                 <span className="text-xs leading-none font-medium  sm:text-xl">
                   {activeChart === chart
-                    ? total.toLocaleString()
-                    : "change view"}
+                    ? (total/1000).toFixed(2).toLocaleString() + " kW/m²"
+                    : "changer vue"}
                   {/* {total ? "salut " : "bonjour"}  */}
                 </span>
               </button>
@@ -369,17 +376,19 @@ export function InteractivePVChart() {
 
         {/*  */}
       </CardHeader>
-      <CardContent className="px-2 sm:p-6">
-        <ChartContainer config={chartConfig} className="aspect-auto h-[250px]">
+      <CardContent className="px-2 sm:p-2">
+        <ChartContainer config={chartConfig} className="">
           <LineChart
             accessibilityLayer
             data={filteredData}
+            height={300}
             margin={{
               left: 12,
               right: 12,
             }}
           >
             <CartesianGrid vertical={false} />
+            <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <XAxis
               dataKey="date"
               tickLine={false}
@@ -417,7 +426,7 @@ export function InteractivePVChart() {
               type="monotone"
               stroke={`var(--color-${activeChart})`}
               strokeWidth={2}
-              dot={true}
+              dot={false}
             />
           </LineChart>
         </ChartContainer>

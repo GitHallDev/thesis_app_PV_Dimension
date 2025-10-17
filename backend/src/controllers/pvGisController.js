@@ -1,5 +1,5 @@
-const axios = require("axios");
-const dotenv = require("dotenv");
+import axios from "axios";
+import dotenv from "dotenv";
 dotenv.config();
 
 /**
@@ -10,9 +10,9 @@ dotenv.config();
  * @param {Object} res - The response object to send back the result or error.
  * @returns {Object} - Returns the data fetched from the PVGIS API or an error message.
  */
-const serialcalc = async (req, res) => {
+export const serialcalc = async (req, res) => {
   try {
-    console.log("serialcalc called with params:", req.query);
+    // console.log("serialcalc called with params:", req.query);
     const { lon, lat, angle, aspect, startyear, endyear, outputformat } =
       req.query;
 
@@ -22,11 +22,11 @@ const serialcalc = async (req, res) => {
       !lat ||
       !angle ||
       !aspect ||
-      !startyear ||
-      !endyear ||
+      !startyear||
+      !endyear||
       !outputformat
     ) {
-      return res.status(400).json({ error: "Missing required fields" });
+      return res.status(400).json({ error: "Paramètre manquant" });
     }
     //
     const baseApiUrl =
@@ -49,10 +49,56 @@ const serialcalc = async (req, res) => {
     res.status(200).json(response.data);
   } catch (error) {
     console.error("Error in serialcalc:", error);
-    res.status(500).json({ error: "Internal server error" });
+    res.status(500).json({ error: `Internal server error: ${error}` });
   }
 };
 
-module.exports = {
-  serialcalc,
+export const pvCalc = async (req, res) => {
+  try {
+    // console.log("pvcalc called with params:", req.query);
+    const {
+      lon,
+      lat,
+      angle,
+      aspect,
+      loss = 14,
+      peakpower,
+      pvtechchoice = "Unknown",
+      outputformat = "json",
+    } = req.query;
+
+    // Validate input data
+    if (!lon || !lat || !angle || !aspect || !peakpower || !outputformat) {
+      return res.status(400).json({ error: "Paramètre manquant" });
+    }
+
+    const baseApiUrl =
+      process.env.PVGIS_API_URL + `/PVcalc` ||
+      "https://re.jrc.ec.europa.eu/api/v5_2/PVcalc";
+
+    const params = new URLSearchParams({
+      lon,
+      lat,
+      angle,
+      aspect,
+      loss,
+      // pvtechchoice,
+      peakpower,
+      outputformat,
+    });
+    const apiUrl = `${baseApiUrl}?${params.toString()}`;
+     // Fetch data from the PVGIS API
+    const response = await axios.get(apiUrl);
+
+    res.status(200).json(response.data);
+
+  } catch (error) {
+    console.error("Error in serialcalc:", error);
+    res.status(500).json({ error: `Internal server error: ${error}` });
+  }
 };
+
+// module.exports = {
+//   serialcalc,
+//   pvCalc
+// };

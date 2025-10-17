@@ -1,13 +1,15 @@
-const Project = require("../models/project");
-require("dotenv").config();
-const fs = require("fs");
-const { promisify } = require("util");
+import Project from "../models/project.js";
+import dotenv from "dotenv";
+dotenv.config();
+import fs from "fs";
+import { promisify } from "util";
 const writeFileAsync = promisify(fs.writeFile); // Pour écrire le buffer sur disque
 const UPLOAD_DIR = "upload/projects/profile"; // le repertoire pour stocker le fichier
-const path = require("path");
+import path from "path";
+import Configuration from "../models/configuration.js";
 
 // Créer un projet
-const createProject = async (req, res) => {
+export const createProject = async (req, res) => {
   try {
     // récupération de l'id de l'utilisateur
     const id_owner = req.user.id;
@@ -66,7 +68,7 @@ const createProject = async (req, res) => {
 };
 
 // Récupérer tous les projets en fonction de l'id de l'utilisateur
-const getAllProjectByOwner = async (req, res) => {
+export const getAllProjectByOwner = async (req, res) => {
   try {
     // récupération de l'id de l'utilisateur
     const id_owner = req.user.id;
@@ -91,7 +93,7 @@ const getAllProjectByOwner = async (req, res) => {
 };
 
 // Récupérer un projet par id
-const getProjectById = async (req, res) => {
+export const getProjectById = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -126,7 +128,7 @@ const getProjectById = async (req, res) => {
 };
 
 // Mettre à jour un projet
-const updateProject = async (req, res) => {
+export const updateProject = async (req, res) => {
   try {
     const { id } = req.params;
     const project = await Project.findByPk(id);
@@ -191,7 +193,7 @@ const updateProject = async (req, res) => {
 };
 
 // Supprimer un projet
-const deleteProject = async (req, res) => {
+export const deleteProject = async (req, res) => {
   try {
     const { id } = req.params;
     const project = await Project.findByPk(id);
@@ -225,7 +227,7 @@ const deleteProject = async (req, res) => {
 };
 
 // uploadProfile
-const uploadProjectProfile = async (req, res) => {
+export const uploadProjectProfile = async (req, res) => {
   try {
     const file = req.file;
 
@@ -273,11 +275,74 @@ const uploadProjectProfile = async (req, res) => {
     });
   }
 };
-module.exports = {
-  createProject,
-  getAllProjectByOwner,
-  getProjectById,
-  updateProject,
-  uploadProjectProfile,
-  deleteProject,
+
+// modifier le status d'un projet
+export const updateProjectStatus = async (req, res) => {
+  const t = await Project.sequelize.transaction();
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    const project = await Project.findByPk(id, { transaction: t });
+    if (!project) {
+      await t.rollback();
+      return res.status(404).json({
+        success: false,
+        message: "Projet non trouvé",
+      });
+    }
+    // vérification de l'appartenance de l'utilisateur
+    if (project.id_owner !== req.user.id) {
+      await t.rollback();
+      return res.status(403).json({
+        success: false,
+        message: "Vous n'avez pas l'autorisation de mettre à jour ce projet",
+      });
+    }
+    // vérifier si le projet est déjà terminé
+    if (project.status === "Terminé") {
+      await t.rollback();
+      return res.status(400).json({
+        error: "Impossible de mettre à jour un projet terminé",
+      });
+    }
+    // récupérer toutes les configurations liées au projet
+    const configurations = await Configuration.findAll({
+      where: { project_id: id },
+      transaction: t,
+    });
+    // mettre le status des configurations liées à "archived"
+    await Promise.all(
+      configurations.map((config) =>
+        config.update({ status: "archived" }, { transaction: t })
+      )
+    );
+
+    // mise à jour du projet
+    await project.update({ id_owner: req.user.id, status }, { transaction: t });
+    await t.commit();
+    res.status(200).json({
+      success: true,
+      message: "Projet mis à jour avec succès",
+      data: project,
+    });
+  } catch (error) {
+    await t.rollback();
+    console.error("Erreur lors de la mise à jour du projet :", error);
+    res.status(500).json({
+      success: false,
+      message: "Une erreur est survenue, réessayer plus tard.",
+      error: error.message,
+    });
+  }
 };
+// modifier le status d'un projet
+// module.exports = {
+//   createProject,
+//   getAllProjectByOwner,
+//   getProjectById,
+//   updateProject,
+//   uploadProjectProfile,
+//   updateProjectStatus,
+//   deleteProject,
+// };

@@ -4,8 +4,10 @@ import { baseApi } from "./baseApi/baseApi";
 import cellPvComponentSlice from "@/redux/componentsManageApi/cellPVComponent/cellPVComponentSlice";
 import inverterComponentSlice from "@/redux/componentsManageApi/inverterComponent/inverterComponentSlice";
 import regulatorComponentSlice from "@/redux/componentsManageApi/regulatorComponent/regulatorComponentSlice";
+import batterieComponentSlice from "@/redux/componentsManageApi/batterieComponent/batterieComponentSlice";
 import projectSlice from "@/redux/projectApi/projectSlice";
 import mapSlice from "@/redux/map/mapSlice";
+import userSlice from "@/redux/userApi/userSlice";
 
 const store = configureStore({
   reducer: {
@@ -15,8 +17,10 @@ const store = configureStore({
     cellPvComponent: cellPvComponentSlice,
     inverterComponent: inverterComponentSlice,
     regulatorComponent: regulatorComponentSlice,
+    batterieComponent: batterieComponentSlice,
     project: projectSlice,
     map: mapSlice,
+    user: userSlice,
   },
   // ajouter le RTK Query API middleware
   middleware: (getDefaultMiddleware) =>

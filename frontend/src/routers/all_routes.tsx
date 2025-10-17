@@ -19,7 +19,7 @@ export const all_routes = {
   error404: "/error-404",
   error500: "/error-500",
 
-  //setings routes
+  //settings routes
   profileSetting: "/profile",
 
   // application routes
@@ -27,10 +27,18 @@ export const all_routes = {
 
   // project Manager
   manageProject: "/project-management",
-  // createProject: "/create-project",
+  dimensionProject: "/dimension-project",
+  configurationResult: "/configurations/:id_project/:id_config/results",
 
   // component Manager
   manageCellPV: "/cellPv-management",
   manageInverter: "/inverter-management",
   manageRegulator: "/regulator-management",
+  manageBatterie: "/batterie-management",
+
+  // admin routes
+  manageUser: "/user-management",
+
+  // components
+  spinner:"/spinner"
 };

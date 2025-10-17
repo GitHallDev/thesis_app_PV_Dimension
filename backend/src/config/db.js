@@ -1,5 +1,5 @@
-const { Sequelize } = require("sequelize");
-const dotenv = require("dotenv");
+import { Sequelize } from "sequelize";
+import dotenv from "dotenv";
 dotenv.config();
 
 const sequelize = new Sequelize(
@@ -31,7 +31,7 @@ const connectDB = async () => {
 };
 
 // Export the sequelize instance and connectDB function
-module.exports = {
+export {
   sequelize,
   connectDB,
 };

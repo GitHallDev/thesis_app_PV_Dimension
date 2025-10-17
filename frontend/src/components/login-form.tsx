@@ -56,7 +56,7 @@ export function LoginForm({
         console.error("Error:connexion ", error);
         if (error) {
           const error_custom: any = error;
-          return error_custom?.data?.message || "Erreur lors de la connexion";
+          return error_custom?.data?.message||error_custom?.data?.error || "Erreur lors de la connexion";
         }
       },
       success: () => {

@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpDown, Filter, FilterX, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown, Edit, Filter, FilterX, MoreHorizontal, Trash } from "lucide-react";
 import { z } from "zod";
 import {
   FilterComponent,
@@ -410,6 +410,7 @@ export const createColumns = <T extends Record<string, any>>(
                 className="cursor-pointer"
                 onClick={() => setEditOpen((prev) => !prev)}
               >
+                <Edit className="h-4 w-4 mr-1" />
                 Modifier
               </DropdownMenuItem>
 
@@ -417,6 +418,7 @@ export const createColumns = <T extends Record<string, any>>(
                 className="cursor-pointer text-red-600"
                 onClick={() => setDeleteOpen((prev) => !prev)}
               >
+                <Trash className="h-4 w-4 mr-1  text-red-600" />
                 Supprimer
               </DropdownMenuItem>
             </DropdownMenuContent>

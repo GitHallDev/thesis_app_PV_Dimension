@@ -1,9 +1,10 @@
-const jwt = require("jsonwebtoken");
-const User = require("../models/user");
+import jwt from "jsonwebtoken";
+import User from "../models/user.js";
+import "dotenv/config";
 
-require("dotenv").config();
+// require("dotenv").config();
 
-const authenticate = async (req, res, next) => {
+ export const authenticate = async (req, res, next) => {
   const token = req.cookies.access_token; // récupérer le token depuis le cookie
 
   if (!token) {
@@ -17,6 +18,15 @@ const authenticate = async (req, res, next) => {
     if (!user) return res.status(401).json({ error: "Utilisateur non trouvé" });
 
     req.user = user;
+    
+    // vérification du statut de l'utilisateur
+    if (!user.statut) {
+      return res.status(403).json({
+        success: false,
+        message: "Votre compte est désactivé. Veuillez contacter l'administrateur.",
+      });
+    }
+
     next();
 
   } catch (error) {
@@ -24,6 +34,5 @@ const authenticate = async (req, res, next) => {
   }
 };
 
-module.exports = {
-    authenticate
-}
+
+
