@@ -21,7 +21,7 @@ const batteryConfigSchema = z.object({
     .min(12, "La tension système doit être d'au moins 12V"),
   days_of_autonomy: z
     .number()
-    .min(0.5, "L'autonomie doit être d'au moins 0.5 jour"),
+    .min(0, "L'autonomie doit être d'au moins 0.5 jour"),
 });
 
 type BatteryDesignFormData = z.infer<typeof batteryConfigSchema>;
@@ -99,11 +99,11 @@ export function BatteryDesign({
       reset({
         battery_id: existingConfig.battery_id || "",
         system_voltage: system_voltage || 12,
-        days_of_autonomy: existingConfig.Nj || 1,
+        days_of_autonomy: existingConfig.Nj || 0,
       });
       if (existingConfig.sizing && !existingConfig.sizing.error) {
         setDesignResults({
-          autonomy_days: existingConfig?.Nj || 1,
+          autonomy_days: existingConfig?.Nj || 0,
           battery_voltage: system_voltage || 12,
           batteries_in_series: existingConfig?.sizing?.batterie_serie || 0,
           parallel_strings: existingConfig?.sizing?.batterie_parallele || 0,
@@ -140,7 +140,7 @@ export function BatteryDesign({
       );
 
       setDesignResults({
-        autonomy_days: data.days_of_autonomy || 1,
+        autonomy_days: data.days_of_autonomy || 0,
         battery_voltage: system_voltage || 12,
         batteries_in_series: result?.batterie_serie || 0,
         parallel_strings: result?.batterie_parallele || 0,

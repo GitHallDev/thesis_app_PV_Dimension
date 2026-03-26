@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réinitialisation de mot de passe - Solar Dimension</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #fff7f0;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      color: #fff;
+      text-align: center;
+      padding: 25px 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .content p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #ff9800, #ffb74d);
+      color: #fff !important;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #f57c00, #ffa726);
+    }
+
+    .footer {
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      background-color: #fff3e0;
+      border-top: 1px solid #ffe0b2;
+    }
+
+    .logo {
+      width: 70px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <!-- Tu peux remplacer le src par ton logo -->
+      <img src="{{logoUrl}}" alt="Solar Dimension" class="logo" />
+      <h1>Réinitialisation de mot de passe</h1>
+    </div>
+
+    <div class="content">
+      <p>Bonjour,</p>
+
+      <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte sur <strong>Solar Dimension</strong>.</p>
+
+      <p>Pour définir un nouveau mot de passe, cliquez sur le bouton ci-dessous :</p>
+
+      <a href="{{resetLink}}" class="btn">Réinitialiser mon mot de passe</a>
+
+      <p>Ce lien expirera dans <strong>1 heure</strong>.  
+      Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail en toute sécurité.</p>
+
+      <p>Merci,<br>L’équipe <strong>Solar Dimension</strong> ☀️</p>
+    </div>
+
+    <div class="footer">
+      &copy; {{year}} Solar Dimension — Conception et dimensionnement photovoltaïque.
+    </div>
+  </div>
+</body>
+</html>

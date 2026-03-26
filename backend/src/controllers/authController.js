@@ -2,7 +2,8 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import User from "../models/user.js";
-
+import findUserByEmail from "../utils/findUserByEmail.js";
+import { sendResetEmail } from "../config/nodemailerConfig.js";
 dotenv.config();
 
 const model = {
@@ -16,11 +17,65 @@ const generateToken = (id) => {
 };
 
 // fonction pour la réinitialisation du mot de passe
-const sendResetPWSLink = async (email) => {};
+const sendResetPWSLink = async (email) => {
+  //verification de l'email
+  const user = await findUserByEmail(email);
+  if (!user) throw new Error("Aucun compte trouvé avec cet email.");
+
+  //creation du token avec l'id qui abrite l'email
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+    expiresIn: "1h",
+  });
+  const resetLink = `${process.env.CLIENT_URL}/reset-password?token=${token}`;
+
+  await sendResetEmail(email, resetLink);
+
+  return resetLink;
+};
 
 // utilisation de la fonction sendPassword
-const recoverAccount = async (req, res) => {};
+export const recoverAccount = async (req, res) => {
+  const { email } = req.body;
+  try {
+    //envoie du lien par email
+    const resetLink = await sendResetPWSLink(email);
+    res
+      .status(200)
+      .json({ message: "Lien de réinitialisation généré", resetLink });
+  } catch (err) {
+    res.status(404).json({ message: err.message }); // message d'erreur en cas de problème.
+  }
+};
 
+// réinitialiser le mot de passe
+export const resetPassword = async (req, res) => {
+  const { token } = req.params;
+
+  const { newPassword } = req.body;
+
+  try {
+    // Vérification du token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const { id } = decoded;
+
+    // Recherche de l'utilisateur par ID
+    const user = await User.findByPk(id);
+    if (!user)
+      return res.status(404).json({ message: "Utilisateur non trouvé" });
+
+    // Hachage du mot de passe et sauvegarde
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    res.status(200).json({ message: "Mot de passe mis à jour avec succès" });
+  } catch (error) {
+    console.error(error);
+    res
+      .status(400)
+      .json({ message: "Lien expiré ou invalide", error: error.message });
+  }
+};
 // incription d'un utilisateur
 export const register = async (req, res) => {
   try {
@@ -129,7 +184,8 @@ export const login = async (req, res) => {
     if (!user.statut) {
       return res.status(403).json({
         success: false,
-        message: "Votre compte est désactivé. Veuillez contacter l'administrateur.",
+        message:
+          "Votre compte est désactivé. Veuillez contacter l'administrateur.",
       });
     }
 
@@ -195,7 +251,7 @@ export const getMe = (req, res) => {
     prenom: user.prenom,
     email: user.email,
     entreprise: user.entreprise,
-    type:user.type,
-    statut:user.statut
+    type: user.type,
+    statut: user.statut,
   });
 };

@@ -10,7 +10,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpDown, Edit, Filter, FilterX, MoreHorizontal, Trash } from "lucide-react";
+import {
+  ArrowUpDown,
+  Edit,
+  Filter,
+  FilterX,
+  MoreHorizontal,
+  Trash,
+} from "lucide-react";
 import { z } from "zod";
 import {
   FilterComponent,
@@ -20,6 +27,7 @@ import {
 import { useState } from "react";
 import EditPvModuleModal from "./edit_pv_module_modal";
 import DeletePvModuleModal from "./delete_pv_module_modal";
+import { useAuth } from "@/hooks/useAuth";
 
 const Shema = z.object({
   id: z.string().nullable(),
@@ -51,6 +59,7 @@ const Shema = z.object({
   rendement_module: z.number().min(0).max(100),
   condition_standard_test: z.string().optional().optional().nullable(),
   prix: z.number().optional().nullable(),
+  is_public: z.boolean().optional(),
 });
 
 type TableData = z.infer<typeof Shema>;
@@ -87,6 +96,7 @@ export const filterConfigs: Record<string, FilterConfig> = {
   rendement_module: { type: "number" },
   condition_standard_test: { type: "number" },
   prix: { type: "number" },
+  is_public: { type: "boolean" },
 };
 
 const FilterableHeader = ({
@@ -229,6 +239,36 @@ export const createColumns = <T extends Record<string, any>>(
             } border-0`}
           >
             {technologie}
+          </Badge>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "is_public",
+    id: "is_public",
+    header: ({ column }) => (
+      <FilterableHeader
+        title="Statut"
+        column={column}
+        columnId="is_public"
+        config={filterConfigs.is_public}
+        filters={filters}
+        onFilterChange={onFilterChange}
+      />
+    ),
+    cell: ({ row }) => {
+      const is_public = row.getValue("is_public") as boolean;
+      return (
+        <div className="flex justify-center">
+          <Badge
+            className={`${
+              is_public
+                ? "bg-green-100 text-green-900"
+                : "bg-red-100 text-red-900"
+            } border-0`}
+          >
+            {is_public ? "Public" : "Non public"}
           </Badge>
         </div>
       );
@@ -474,6 +514,7 @@ export const createColumns = <T extends Record<string, any>>(
       const component = row.original;
       const [openEdit, setEditOpen] = useState(false);
       const [openDelete, setDeleteOpen] = useState(false);
+      const { user } = useAuth();
       return (
         <div className="flex justify-center">
           <DropdownMenu>
@@ -491,6 +532,9 @@ export const createColumns = <T extends Record<string, any>>(
               <DropdownMenuItem
                 className="cursor-pointer"
                 onClick={() => setEditOpen((prev) => !prev)}
+                disabled={
+                  component?.is_public && user?.id !== component?.id_owner
+                }
               >
                 <Edit className="h-4 w-4 mr-1" />
                 Modifier
@@ -499,6 +543,9 @@ export const createColumns = <T extends Record<string, any>>(
               <DropdownMenuItem
                 className="cursor-pointer text-red-600"
                 onClick={() => setDeleteOpen((prev) => !prev)}
+                disabled={
+                  component?.is_public && user?.id !== component?.id_owner
+                }
               >
                 <Trash className="h-4 w-4 mr-1  text-red-600" />
                 Supprimer

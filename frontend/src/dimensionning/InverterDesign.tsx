@@ -42,6 +42,8 @@ export function InverterDesign({
     useEffect(()=>{
     if(inverterConfigsError){
       const error_custom:any=inverterConfigsError
+
+      console.log("Erreur lors de la récupération de la configuration des onduleurs:", error_custom);
       toast.error(
          error_custom?.data?.detail ||
          error_custom?.data?.error ||

@@ -9,7 +9,31 @@ const authApi = baseApi.injectEndpoints({
         body: data,
       }),
       // vide le cache
-       async onQueryStarted(_, { dispatch, queryFulfilled }) {
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(baseApi.util.resetApiState());
+      },
+    }),
+    recoverAccount: builder.mutation({
+      query: (data) => ({
+        url: "/api/auth/recover-account",
+        method: "POST",
+        body: data,
+      }),
+      // vide le cache
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(baseApi.util.resetApiState());
+      },
+    }),
+    resetPassword: builder.mutation({
+      query: ({ token, newPassword }) => ({
+        url: `/api/auth/reset-password/${token}`,
+        method: "POST",
+        body:{ newPassword},
+      }),
+      // vide le cache
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
         await queryFulfilled;
         dispatch(baseApi.util.resetApiState());
       },
@@ -26,7 +50,7 @@ const authApi = baseApi.injectEndpoints({
         url: "/api/auth/getMe",
         method: "GET",
       }),
-        keepUnusedDataFor: Number.MAX_VALUE, // Ne jamais supprimer du cache
+      keepUnusedDataFor: Number.MAX_VALUE, // Ne jamais supprimer du cache
     }),
     logout: builder.mutation({
       query: () => ({
@@ -42,5 +66,11 @@ const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useGetMeQuery, useLogoutMutation } = authApi;
-
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useGetMeQuery,
+  useLogoutMutation,
+  useRecoverAccountMutation,
+  useResetPasswordMutation
+} = authApi;

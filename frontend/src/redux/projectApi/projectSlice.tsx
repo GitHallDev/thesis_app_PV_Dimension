@@ -37,9 +37,10 @@ const projectSlice = createSlice({
     //     const index = state.items.findIndex((c) => c.id === payload.id);
     //     if (index >= 0) {
     //       state.items[index] = payload;
-    //     } else {
-    //       state.items.push(payload);
-    //     }
+    //     } 
+    //     // else {
+    //     //   state.items.push(payload);
+    //     // }
     //   }
     // );
 

@@ -42,7 +42,7 @@ export const publicRoutes = [
     permissions: [],
   },
   {
-    path: routes.recoverPassword,
+    path: routes.resetPassword,
     element: <RecoverPassword />,
     route: Route,
     permissions: [],

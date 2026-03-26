@@ -24,6 +24,11 @@ const projectApi = baseApi.injectEndpoints({
         body: payload,
       }),
       invalidatesTags: ["Project"],
+      // vide le cache
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(baseApi.util.resetApiState());
+      },
     }),
     uploadProjectProfil: builder.mutation({
       query: (payload: any) => ({
@@ -32,6 +37,7 @@ const projectApi = baseApi.injectEndpoints({
         formData: true,
         body: payload,
       }),
+      invalidatesTags: ["Project"],
     }),
     deleteProject: builder.mutation({
       query: (id: string) => ({

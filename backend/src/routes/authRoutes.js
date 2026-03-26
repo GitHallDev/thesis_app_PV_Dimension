@@ -1,7 +1,6 @@
 import express from "express";
 
-import { login, logout, getMe } from "../controllers/authController.js";
-import { register } from "../controllers/authController.js";
+import { register, login, logout, getMe,recoverAccount, resetPassword } from "../controllers/authController.js";
 
 import { authenticate } from "../middlewares/authMiddleware.js";
 const router = express.Router();
@@ -9,6 +8,12 @@ const router = express.Router();
 
 // route d'inscription
 router.post("/register", register);
+
+// route lien de réinitialisation de mot de passe
+router.post("/recover-account",recoverAccount);
+
+// reset Password
+router.post('/reset-password/:token', resetPassword);
 // route de connexion
 router.post("/login", login);
 // route de déconnexion

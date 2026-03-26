@@ -66,7 +66,7 @@ app.get("/", (req, res) => {
 // rendre le dossier "uploads" accessible publiquement
 app.use(
   "/uploads",
-  express.static(path.join(__dirname, "../upload"), {
+  express.static(path.join(__dirname, "../"), {
     setHeaders: (res, path, stat) => {
       // Autorise l’accès cross-origin pour les images
       res.set("Cross-Origin-Resource-Policy", "cross-origin");

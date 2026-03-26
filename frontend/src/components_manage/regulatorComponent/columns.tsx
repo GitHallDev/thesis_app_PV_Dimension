@@ -10,7 +10,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpDown, Edit, Filter, FilterX, MoreHorizontal, Trash } from "lucide-react";
+import {
+  ArrowUpDown,
+  Edit,
+  Filter,
+  FilterX,
+  MoreHorizontal,
+  Trash,
+} from "lucide-react";
 import { z } from "zod";
 import {
   FilterComponent,
@@ -20,6 +27,7 @@ import {
 import { useState } from "react";
 import EditRegulatorModal from "./edit_regulator_modal";
 import DeleteRegulatorModal from "./delete_regulator_modal";
+import { useAuth } from "@/hooks/useAuth";
 
 const Shema = z.object({
   id: z.string().nullable(),
@@ -30,6 +38,13 @@ const Shema = z.object({
   dimension_hauteur: z.number().positive().optional().nullable(),
   poids: z.number().positive().optional().nullable(),
   prix: z.number().optional().nullable(),
+  id_owner: z.string().optional(),
+  tension_systeme: z.string().min(1, "La tension système est obligatoire"),
+  courant_charge_max: z.number().positive().optional().nullable(),
+  puissance_pv_max: z.number().positive().optional().nullable(),
+  entree_pv_max: z.number().positive().optional().nullable(),
+  rendement: z.number().positive().optional().nullable(),
+  is_public: z.boolean().optional(),
 });
 
 type TableData = z.infer<typeof Shema>;
@@ -42,6 +57,13 @@ export const filterConfigs: Record<string, FilterConfig> = {
   dimension_module_hauteur: { type: "number" },
   poids: { type: "number" },
   prix: { type: "number" },
+  id_owner: { type: "text" },
+  tension_systeme: { type: "text" },
+  courant_charge_max: { type: "number" },
+  puissance_pv_max: { type: "number" },
+  entree_pv_max: { type: "number" },
+  rendement: { type: "number" },
+  is_public: { type: "boolean" },
 };
 
 const FilterableHeader = ({
@@ -154,6 +176,53 @@ export const createColumns = <T extends Record<string, any>>(
     ),
   },
   {
+    accessorKey: "is_public",
+    id: "is_public",
+    header: ({ column }) => (
+      <FilterableHeader
+        title="Statut"
+        column={column}
+        columnId="is_public"
+        config={filterConfigs.is_public}
+        filters={filters}
+        onFilterChange={onFilterChange}
+      />
+    ),
+    cell: ({ row }) => {
+      const is_public = row.getValue("is_public") as boolean;
+      return (
+        <div className="flex justify-center">
+          <Badge
+            className={`${
+              is_public
+                ? "bg-green-100 text-green-900"
+                : "bg-red-100 text-red-900"
+            } border-0`}
+          >
+            {is_public ? "Public" : "Non public"}
+          </Badge>
+        </div>
+      );
+    },
+  },
+   {
+    accessorKey: "tension_systeme",
+    id: "tension_systeme",
+    header: ({ column }) => (
+      <FilterableHeader
+        title="Tension système"
+        column={column}
+        columnId="tension_systeme"
+        config={filterConfigs.fabricant}
+        filters={filters}
+        onFilterChange={onFilterChange}
+      />
+    ),
+    cell: ({ row }) => (
+      <div className="font-medium text-center">{row.getValue("tension_systeme")}</div>
+    ),
+  },
+  {
     id: "actions",
     header: () => (
       <div className="text-sm font-semibold tracking-wider text-center">
@@ -164,6 +233,7 @@ export const createColumns = <T extends Record<string, any>>(
       const component = row.original;
       const [openEdit, setEditOpen] = useState(false);
       const [openDelete, setDeleteOpen] = useState(false);
+        const { user } = useAuth();
       return (
         <div className="flex justify-center">
           <DropdownMenu>
@@ -181,6 +251,7 @@ export const createColumns = <T extends Record<string, any>>(
               <DropdownMenuItem
                 className="cursor-pointer"
                 onClick={() => setEditOpen((prev) => !prev)}
+                disabled={component?.is_public&&user?.id!==component?.id_owner}
               >
                 <Edit className="h-4 w-4 mr-1" />
                 Modifier
@@ -189,6 +260,7 @@ export const createColumns = <T extends Record<string, any>>(
               <DropdownMenuItem
                 className="cursor-pointer text-red-600"
                 onClick={() => setDeleteOpen((prev) => !prev)}
+                disabled={component?.is_public&&user?.id!==component?.id_owner}
               >
                 <Trash className="h-4 w-4 mr-1  text-red-600" />
                 Supprimer

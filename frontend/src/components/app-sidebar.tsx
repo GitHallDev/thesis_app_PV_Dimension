@@ -9,7 +9,10 @@ import {
   PieChart,
   Send,
   Settings2,
-  SquareTerminal,
+  BatteryCharging,
+  FolderKanban,
+  Settings,
+  UserCheck2Icon,
 } from "lucide-react";
 
 import { NavMain } from "@/components/nav-main";
@@ -38,29 +41,35 @@ const data = {
   },
   navMain: [
     {
-      title: "Conception",
-      url: "#",
-      icon: SquareTerminal,
+      title: "Carte",
+      url: all_routes.map,
+      icon: Map,
       isActive: true,
-      items: [
-        {
-          title: "Orientation",
-          url: "#",
-        },
-        {
-          title: "Irradiance",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
-      ],
     },
+    // {
+    //   title: "Conception",
+    //   url: "#",
+    //   icon: SquareTerminal,
+    //   isActive: true,
+    //   items: [
+    //     {
+    //       title: "Orientation",
+    //       url: "#",
+    //     },
+    //     {
+    //       title: "Irradiance",
+    //       url: "#",
+    //     },
+    //     {
+    //       title: "Settings",
+    //       url: "#",
+    //     },
+    //   ],
+    // },
     {
       title: "Composants",
       url: "#",
-      icon: Bot,
+      icon: Settings,
       items: [
         {
           title: "Modules PV ",
@@ -75,42 +84,43 @@ const data = {
           url: all_routes.manageRegulator,
         },
         {
+          icon: BatteryCharging,
           title: "Batteries",
           url: all_routes.manageBatterie,
-        }
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
         },
       ],
     },
+    // {
+    //   title: "Documentation",
+    //   url: "#",
+    //   icon: BookOpen,
+    //   items: [
+    //     {
+    //       title: "Introduction",
+    //       url: "#",
+    //     },
+    //     {
+    //       title: "Get Started",
+    //       url: "#",
+    //     },
+    //     {
+    //       title: "Tutorials",
+    //       url: "#",
+    //     },
+    //     {
+    //       title: "Changelog",
+    //       url: "#",
+    //     },
+    //   ],
+    // },
     {
       title: "Settings",
       url: "#",
       icon: Settings2,
       items: [
         {
-          title: "General",
-          url: "#",
+          title: "Profile",
+          url: all_routes.profileSetting,
         },
         // {
         //   title: "Team",
@@ -129,38 +139,38 @@ const data = {
   ],
   navSecondary: [
     {
-      title: "Support",
-      url: "#",
-      icon: LifeBuoy,
+      title: "Gestion Utilisateurs",
+      url: all_routes.manageUser,
+      icon: UserCheck2Icon,
     },
-    {
-      title: "Feedback",
-      url: "#",
-      icon: Send,
-    },
+    // {
+    //   title: "Support",
+    //   url: "#",
+    //   icon: LifeBuoy,
+    // },
+    // {
+    //   title: "Feedback",
+    //   url: "#",
+    //   icon: Send,
+    // },
   ],
   projects: [
+    {
+      name: "Mes Projets",
+      url: all_routes.manageProject,
+      icon: FolderKanban,
+    },
     // {
-    //   name: "Design & Simulation",
-    //   url: all_routes.createProject,
-    //   icon: Frame,
+    //   name: "Sites",
+    //   url: "#",
+    //   icon: Map,
     // },
-    {
-      name: "Recent Project",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Sites",
-      url: "#",
-      icon: Map,
-    },
   ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { data: user } = useGetMeQuery();
-
+  console.log("User me: ", user);
   return (
     <Sidebar collapsible="icon" variant="inset" {...props}>
       <SidebarHeader>
@@ -184,7 +194,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavProjects projects={data.projects} />
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        {user?.type ===
+          "admin"&&(
+            <NavSecondary items={data.navSecondary} className="mt-auto" />
+          )}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={user} />

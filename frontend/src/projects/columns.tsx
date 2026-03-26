@@ -27,6 +27,8 @@ import {
 } from "@/components/table-filters";
 import { useState } from "react";
 import { ProjectDetailsSheet } from "./details_project_sheet";
+import EditProjectSheet from "@/projects/edit_project_sheet";
+import DeleteProjectModal from "./delete_project_modal";
 // import EditRegulatorModal from "./edit_regulator_modal";
 // import DeleteRegulatorModal from "./delete_regulator_modal";
 
@@ -309,16 +311,17 @@ export const createColumns = <T extends Record<string, any>>(
             setOpen={setDetailOpen}
             projectId={project.id}
           />
-          {/* <EditRegulatorModal
+          <EditProjectSheet
             open={openEdit}
             setOpen={setEditOpen}
-            idComponent={component.id}
-          /> */}
-          {/* <DeleteRegulatorModal
+            projectId={project.id}
+          />
+          <DeleteProjectModal
             open={openDelete}
             setOpen={setDeleteOpen}
-            idComponent={component.id}
-          /> */}
+            projectId={project.id}
+            projectName={project.name}
+          />
         </div>
       );
     },

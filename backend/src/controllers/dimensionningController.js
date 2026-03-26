@@ -880,10 +880,9 @@ export const saveBatterie = async (req, res) => {
   try {
     const { configId } = req.params;
     const { battery_id, Nj, number_batterie } = req.body;
-
+    console.log("Nj= ",Nj)
     if (
       !battery_id ||
-      !Nj ||
       Nj < 0 ||
       !number_batterie ||
       number_batterie <= 0
@@ -1647,52 +1646,6 @@ export const designAllocationInverter = async (req, res) => {
       return true;
     });
 
-    // const nbPanneaux = PVarrays.reduce((acc, arr) => acc + arr.cell_number, 0);
-    // // données d'entrer
-    // const voc = module.tension_a_vide;
-    // const isc = module.courant_court_circuit;
-    // const puissanceUnitaire = module.puissance_crete;
-    // const nbOrientations = PVarrays.length;
-
-    // // 1./Calculs PV
-    // const pdc = nbPanneaux * puissanceUnitaire; // Puissance crête DC
-    // const vString = Math.ceil(nbSerie * voc); // Tension d'un string
-    // const vMpptString = nbSerie * module.tension_puissance_maximale; //
-    // const iString = isc; // Courant d'un string
-    // const iTotal = iString * (nbPanneaux / nbSerie); // Courant total
-    // let ratio = 0;
-
-    // // 3. Filtrer selon les critères
-    // const compatibles = onduleurs.filter((ond) => {
-    //   // Puissance (DC/AC ratio)
-    //   ratio = pdc / ond.puissance_nominale_AC;
-    //   // console.log("ratio: ", ratio);
-    //   // (Si Ratio < 0.8 :  Ça veut dire que l’onduleur est « surdimensionné » par rapport aux panneaux.Si Ratio > 1.2 : Les panneaux sont « trop » puissants par rapport à l’onduleur.
-    //   // if (ratio < 0.8 || ratio > 1.2) return false;
-
-    //   // Tension
-    //   // Si  Vstring >Vdc,max → risque de casser l’onduleur.
-    //   if (vString > ond.tension_entree_max_DC) return false; //Tension d’entrée max (Vdc max)
-
-    //   // Plage MPPT (Vmppt_min – Vmppt_max) L’onduleur ne peut suivre le point de puissance max que si la tension du champ PV est dans cette plage.
-    //   if (vMpptString < ond.plage_MPPT_min || vMpptString > ond.plage_MPPT_max)
-    //     return false;
-
-    //   // Courant Itotal​=Np​×Isc,module​ with Np : nombre de panneaux en parralléle et Isc courant de courtcircuit d'un module pv
-    //   // Si Itotal > Imax,onduleur, l’onduleur ne peut pas gérer tout ce courant → risque de surchauffe ou panne.
-    //   // console.log("itotal: ", iTotal);
-
-    //   if (iTotal > ond.courant_entree_max) return false;
-    //   // MPPT
-    //   // if (nbOrientations > ond.nbr_tracker_MPPT) return false;
-
-    //   // Type de réseau
-    //   if (ond.type_sortie !== typeReseau) return false;
-
-    //   return true;
-    // });
-
-    // return compatibles;
     // 4. Retourner la liste des onduleurs compatibles
     return res.status(200).json({
       configuration_id: configId,

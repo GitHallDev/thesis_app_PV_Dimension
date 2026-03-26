@@ -4,6 +4,7 @@ dotenv.config();
 import fs from "fs";
 import { promisify } from "util";
 const writeFileAsync = promisify(fs.writeFile); // Pour écrire le buffer sur disque
+const unlinkAsync = promisify(fs.unlink); // Pour supprimer un fichier
 const UPLOAD_DIR = "upload/projects/profile"; // le repertoire pour stocker le fichier
 import path from "path";
 import Configuration from "../models/configuration.js";
@@ -154,6 +155,7 @@ export const updateProject = async (req, res) => {
       latitude,
       hauteur,
       status,
+      profil_url,
     } = req.body;
 
     // vérification des champs obligatoire
@@ -170,8 +172,24 @@ export const updateProject = async (req, res) => {
       });
     }
 
-    // mise à jour du projet
+    // Si le profil_url change, supprimer l'ancien fichier
+    if (profil_url && profil_url !== project.profil_url) {
+      const oldPath = project.profil_url;
+      if (oldPath) {
+        const fullOldPath = path.posix.join(UPLOAD_DIR, path.basename(oldPath));
+        try {
+          await unlinkAsync(fullOldPath);
+          console.log(`Ancien fichier supprimé : ${fullOldPath}`);
+        } catch (err) {
+          console.warn(
+            `Impossible de supprimer l'ancien fichier : ${fullOldPath}`,
+            err
+          );
+        }
+      }
+    }
 
+    // mise à jour du projet
     const updatedProject = await project.update({
       id,
       id_owner: req.user.id,
@@ -210,8 +228,25 @@ export const deleteProject = async (req, res) => {
         message: "Vous n'avez pas l'autorisation de supprimer ce projet",
       });
     }
+
+    // Supprimer l'ancien fichier
+    if (project.profil_url) {
+      const oldPath = project.profil_url;
+      if (oldPath) {
+        const fullOldPath = path.posix.join(UPLOAD_DIR, path.basename(oldPath));
+        try {
+          await unlinkAsync(fullOldPath);
+          console.log(`Ancien fichier supprimé : ${fullOldPath}`);
+        } catch (err) {
+          console.warn(
+            `Impossible de supprimer l'ancien fichier : ${fullOldPath}`,
+            err
+          );
+        }
+      }
+    }
     // suppression du projet
-    await regulateur.destroy(id);
+    await project.destroy(id);
     res.status(200).json({
       success: true,
       message: "Projet supprimé avec succès",
@@ -251,7 +286,8 @@ export const uploadProjectProfile = async (req, res) => {
     // on concatène le dossier de destination (UPLOAD_DIR) avec le nom du fichier pour obtenir le chemin complet sur le disque.
     const profilePath = fileName;
     // Chemin complet où écrire le fichier
-    const fullFilePath = path.join(UPLOAD_DIR, fileName);
+    // on construit le chemin complet avec des slashes pour la DB
+    const fullFilePath = path.posix.join(UPLOAD_DIR, fileName);
 
     // Créer le répertoire s'il n'existe pas
     if (!fs.existsSync(UPLOAD_DIR)) {

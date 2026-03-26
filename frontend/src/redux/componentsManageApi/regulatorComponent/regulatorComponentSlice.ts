@@ -27,6 +27,7 @@ const regulatorComponentSlice = createSlice({
       regulatorComponentApi.endpoints.getAllRegulatorComponentByOwner.matchFulfilled,
       (state, { payload }) => {
         state.items = payload.data; // payload = liste renvoyée par l'API
+        // console.log("Regulateurs: ",payload)
       }
     );
 
