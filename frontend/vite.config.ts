@@ -11,4 +11,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    allowedHosts: [
+      'interestuarine-overclement-ileen.ngrok-free.dev',
+      // Add other allowed hosts here if necessary
+    ]
+  },
 });

@@ -39,7 +39,7 @@ app.use(
   cors({
     origin: [
       process.env.CLIENT_URL,
-      "https://kcn5mv1b-5173.uks1.devtunnels.ms"
+      "https://interestuarine-overclement-ileen.ngrok-free.dev"
     ],
     // origin: true,
     credentials: true,

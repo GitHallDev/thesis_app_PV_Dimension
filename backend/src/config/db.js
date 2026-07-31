@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const sequelize = new Sequelize(
-  process.env.DB_NAME,
+  process.env.DB_NAM??"solar_dimension_db",
   process.env.DB_USER,
   process.env.DB_PASSWORD,
   {
@@ -18,6 +18,7 @@ const sequelize = new Sequelize(
     // },
   }
 );
+console.log("sequelize: ",sequelize);
 
 // Function to connect to the database
 const connectDB = async () => {

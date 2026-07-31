@@ -6,9 +6,6 @@ import findUserByEmail from "../utils/findUserByEmail.js";
 import { sendResetEmail } from "../config/nodemailerConfig.js";
 dotenv.config();
 
-const model = {
-  User,
-};
 // génération du token
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -89,7 +86,7 @@ export const register = async (req, res) => {
     }
 
     // vérifie que l'email n'existe pas déja
-    const emailError = await model.User.findOne({
+    const emailError = await User.findOne({
       where: {
         email,
       },
@@ -105,7 +102,7 @@ export const register = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Création de l'utilisateur
-    const user = await model.User.create({
+    const user = await User.create({
       nom,
       prenom,
       email,
@@ -159,7 +156,7 @@ export const login = async (req, res) => {
     }
 
     // vérification de l'utilisateur
-    const user = await model.User.findOne({
+    const user = await User.findOne({
       where: {
         email,
       },
